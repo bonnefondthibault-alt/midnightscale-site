@@ -289,10 +289,47 @@ main{position:relative;z-index:1}
   font-family:'Playfair Display',serif;
   font-size:11px;font-style:italic;
   color:rgba(196,96,122,.28);
+  z-index:4;
 }
 /* iframe pour vraies vidéos */
 .vid-card iframe{
   position:absolute;inset:0;width:100%;height:100%;border:none;
+}
+/* Vidéos natives Cloudinary */
+.vid-native{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  z-index:1;
+  background:#000;
+}
+/* Bouton son */
+.vid-sound{
+  position:absolute;
+  bottom:14px;right:14px;
+  z-index:5;
+  width:36px;height:36px;
+  border-radius:50%;
+  background:rgba(8,7,10,.7);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(196,96,122,.3);
+  color:var(--rose-light);
+  display:flex;align-items:center;justify-content:center;
+  cursor:none;
+  transition:all .25s;
+  opacity:0;
+}
+.vid-card:hover .vid-sound{opacity:1}
+.vid-sound:hover{
+  background:rgba(196,96,122,.25);
+  border-color:var(--rose);
+  transform:scale(1.08);
+}
+.vid-sound.is-on{
+  opacity:1;
+  background:rgba(196,96,122,.25);
+  border-color:var(--rose);
+  color:var(--rose-light);
 }
 .vid-skin{position:absolute;inset:0;z-index:1}
 .vid-bg{
@@ -580,6 +617,7 @@ footer{
   .ab-stats{grid-template-columns:repeat(3,1fr)}
   .ct-row{flex-direction:column;align-items:center}
   footer{flex-direction:column;gap:10px;text-align:center}
+  .vid-sound{opacity:1;width:32px;height:32px;bottom:10px;right:10px}
 }
 
 /* FAQ */
@@ -843,7 +881,6 @@ footer{
       </div>
     </div>
     <div class="faq-box">
-      <!-- remplace photo.jpg par le nom de ta photo -->
       <div class="faq-photo-wrap">
         <img src="faq-photo.png" alt="Photo" class="faq-photo">
         <div class="faq-logo-badge">
@@ -854,7 +891,6 @@ footer{
         <p>Encore des questions ?</p>
         <p>Contactez-moi afin que je puisse répondre à toutes les questions que vous pourriez vous poser.</p>
       </div>
-      <!-- remplace # par le lien de ton bouton -->
       <a href="#" class="btn-p faq-btn open-contact-options"><span>Écrire un message</span></a>
     </div>
   </div>
@@ -874,8 +910,7 @@ footer{
     <p class="ct-body anim d2" data-fr="Discutons de votre projet. Un appel découverte, sans engagement, pour voir si on est faits pour travailler ensemble." data-en="Let's talk about your project. A free discovery call, no commitment, to see if we're the right fit.">
       Discutons de votre projet. Un appel découverte, sans engagement, pour voir si on est faits pour travailler ensemble.
     </p>
-    <!-- REMPLACE votre@email.com PAR TON VRAI EMAIL -->
-    <a href="mailto:votre@email.com" class="ct-email anim d2">votre@email.com</a>
+    <a href="mailto:thibaultbonnefond@midnightscale.com" class="ct-email anim d2">thibaultbonnefond@midnightscale.com</a>
     <div class="ct-row anim d3">
       <a href="#" class="btn-p open-contact-options">
         <span data-fr="Écrire un message" data-en="Écrire un message">Écrire un message</span>
@@ -918,7 +953,6 @@ let mx=0, my=0, rx=0, ry=0, ticking=false;
 
 document.addEventListener('mousemove', e => {
   mx = e.clientX; my = e.clientY;
-  // dot suit instantanément
   CUR.style.left  = (mx - 4) + 'px';
   CUR.style.top   = (my - 4) + 'px';
   if (!ticking) { ticking=true; requestAnimationFrame(moveRing); }
@@ -936,7 +970,6 @@ function moveRing() {
   }
 }
 
-// Hover : grossit le curseur sur les éléments cliquables
 document.querySelectorAll('a, button, .vid-card, .srv-item').forEach(el => {
   el.addEventListener('mouseenter', () => document.body.classList.add('hov'));
   el.addEventListener('mouseleave', () => document.body.classList.remove('hov'));
@@ -956,7 +989,6 @@ function resize() {
 resize();
 window.addEventListener('resize', resize);
 
-// Créer 72 particules
 const pts = Array.from({length:72}, () => ({
   x:  Math.random() * 1920,
   y:  Math.random() * 1080,
@@ -972,7 +1004,6 @@ document.addEventListener('mousemove', e => { pmx = e.clientX; pmy = e.clientY; 
 function drawBg() {
   ctx.clearRect(0, 0, W, H);
 
-  // Mettre à jour et dessiner les particules
   pts.forEach(p => {
     const dx = p.x - pmx, dy = p.y - pmy;
     const d  = Math.hypot(dx, dy);
@@ -992,7 +1023,6 @@ function drawBg() {
     ctx.fill();
   });
 
-  // Lignes entre particules proches
   for (let i = 0; i < pts.length; i++) {
     for (let j = i+1; j < pts.length; j++) {
       const d = Math.hypot(pts[i].x-pts[j].x, pts[i].y-pts[j].y);
@@ -1007,7 +1037,6 @@ function drawBg() {
     }
   }
 
-  // Halo lumineux autour du curseur
   const g = ctx.createRadialGradient(pmx,pmy,0, pmx,pmy,240);
   g.addColorStop(0, 'rgba(196,96,122,0.055)');
   g.addColorStop(1, 'transparent');
@@ -1030,9 +1059,7 @@ function checkAnim() {
   });
 }
 window.addEventListener('scroll', checkAnim, {passive:true});
-// Déclencher une première fois après chargement
 window.addEventListener('load', () => { checkAnim(); });
-// Fallback : forcer tout visible après 3s au cas où
 setTimeout(() => {
   document.querySelectorAll('.anim, .anim-l, .anim-r').forEach(el => el.classList.add('in'));
 }, 3000);
@@ -1045,17 +1072,15 @@ window.addEventListener('scroll', () => {
 }, {passive:true});
 
 /* ════════════════════════════════
-   DONNÉES — VIDÉOS
-   Même 6 contenus qu'au départ (intégration YouTube par iframe, chargé au clic).
-   - mets youtubeId: "XXXXXXXXXXX" (l'ID vient de l'URL /watch?v=…)
+   DONNÉES — VIDÉOS (Cloudinary)
 ════════════════════════════════ */
 const VIDEOS = [
-  { fr:'Formation Séduction',   en:'Seduction Course',       cat:'Coach',     tag:'Short · 60s', youtubeId:'NiPIARnbl4I' },
-  { fr:'Coaching Intimité',     en:'Intimacy Coaching',      cat:'Sexologie', tag:'Short · 45s', youtubeId:'9DawATMPXyc' },
-  { fr:'Programme Couple',      en:'Couple Program',         cat:'Coach',     tag:'Short · 90s', youtubeId:'CUTx7BFMneY' },
-  { fr:'Masterclass Confiance', en:'Confidence Masterclass', cat:'Formation', tag:'Short · 60s', youtubeId:'f1CVEmHEdmk' },
-  { fr:'Corps & Désir',         en:'Body & Desire',          cat:'Sexologie', tag:'Short · 75s', youtubeId:'sWZRKx5iPHo' },
-  { fr:"L'Art de Séduire",      en:'The Art of Seduction',   cat:'Coach',     tag:'Short · 90s', youtubeId:'9orStuP-n-w' },
+  { fr:'Exciter vraiment les femmes', en:'Truly arouse women', cat:'Séduction', tag:'Short', videoUrl:'https://res.cloudinary.com/dbcqlmdai/video/upload/q_auto,f_auto/excite-vraiment-les-femmes_ih3bcb.mp4' },
+  { fr:'La fellation', en:'Oral pleasure', cat:'Sexologie', tag:'Short', videoUrl:'https://res.cloudinary.com/dbcqlmdai/video/upload/q_auto,f_auto/la-fellation_jusi9p.mp4' },
+  { fr:'Rendre une femme accro', en:'Make a woman addicted', cat:'Séduction', tag:'Short', videoUrl:'https://res.cloudinary.com/dbcqlmdai/video/upload/q_auto,f_auto/rendre-accro-femme_wlegss.mp4' },
+  { fr:'La honte', en:'The shame', cat:'Sexologie', tag:'Short', videoUrl:'https://res.cloudinary.com/dbcqlmdai/video/upload/q_auto,f_auto/la-honte_jmklnt.mp4' },
+  { fr:'Les fantasmes les plus répandus', en:'Common fantasies', cat:'Sexologie', tag:'Short', videoUrl:'https://res.cloudinary.com/dbcqlmdai/video/upload/q_auto,f_auto/fantasmes-les-plus-repandus_ubv4xm.mp4' },
+  { fr:'Les consultations étonnantes', en:'Surprising consultations', cat:'Sexologie', tag:'Short', videoUrl:'https://res.cloudinary.com/dbcqlmdai/video/upload/q_auto,f_auto/les-consultations-etonnantes_bwouwc.mp4' },
 ];
 
 const SERVICES = [
@@ -1096,75 +1121,7 @@ function setLang(l) {
 window.setLang = setLang;
 
 /* ════════════════════════════════
-   VIGNETTES YOUTUBE (miniature aléatoire) + IFRAME au clic
-════════════════════════════════ */
-function pickYoutubeThumbUrls(youtubeId) {
-  const b = 'https://i.ytimg.com/vi/' + encodeURIComponent(youtubeId) + '/';
-  return [
-    b + 'maxresdefault.jpg',
-    b + 'sddefault.jpg',
-    b + 'hqdefault.jpg',
-    b + 'mqdefault.jpg',
-    b + 'default.jpg'
-  ];
-}
-
-function setYoutubeRandomPoster(ytEl, youtubeId) {
-  const urls = pickYoutubeThumbUrls(youtubeId);
-  for (let i = urls.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [urls[i], urls[j]] = [urls[j], urls[i]];
-  }
-
-  let k = 0;
-  const tryNext = () => {
-    if (k >= urls.length) return;
-    const img = new Image();
-    img.onload = () => {
-      const u = urls[k] + (urls[k].includes('?') ? '&' : '?') + 'cb=' + Date.now() + Math.random();
-      ytEl.style.backgroundImage = 'url("' + u.replace(/"/g, '%22') + '")';
-    };
-    img.onerror = () => { k++; tryNext(); };
-    img.src = urls[k];
-  };
-  tryNext();
-}
-
-function buildYoutubeEmbedSrc(youtubeId) {
-  const o = (typeof location !== 'undefined' && location.origin && location.origin !== 'null') ? location.origin : '';
-  return 'https://www.youtube.com/embed/' + encodeURIComponent(youtubeId)
-    + '?rel=0&modestbranding=1&playsinline=1&autoplay=1&mute=0'
-    + (o ? '&origin=' + encodeURIComponent(o) : '');
-}
-
-function wireYoutubeEmbedCard(card, v) {
-  const bg     = card.querySelector('.vid-bg');
-  const poster = card.querySelector('.yt-poster');
-  const frame  = card.querySelector('.yt-embed');
-  const mid    = card.querySelector('.vid-midplay');
-  if (!frame || !mid || !v.youtubeId) return;
-
-  if (poster) setYoutubeRandomPoster(poster, v.youtubeId);
-  if (bg) bg.style.opacity = '1';
-
-  mid.addEventListener('click', (e) => {
-    e.stopPropagation();
-    if (frame.dataset.loaded === '1') return;
-    frame.dataset.loaded = '1';
-    frame.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-read; clipboard-write');
-    frame.setAttribute('allowfullscreen', '');
-    frame.setAttribute('loading', 'lazy');
-    frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-    frame.src = buildYoutubeEmbedSrc(v.youtubeId);
-    frame.classList.add('is-on');
-    if (poster) poster.style.display = 'none';
-    if (bg) bg.style.opacity = '0';
-    mid.classList.add('is-hidden');
-  });
-}
-
-/* ════════════════════════════════
-   CONSTRUCTION DES CARTES VIDÉOS
+   CONSTRUCTION DES CARTES VIDÉOS (Cloudinary)
 ════════════════════════════════ */
 function buildVideos() {
   const g = document.getElementById('vid-grid');
@@ -1174,23 +1131,53 @@ function buildVideos() {
     card.className = 'vid-card anim';
     card.style.transitionDelay = (i * .07) + 's';
 
-    if (v.youtubeId) {
+    if (v.videoUrl) {
       card.innerHTML = `
         <div class="vid-num">0${i+1}</div>
-        <div class="vid-skin">
-          <div class="vid-bg"></div>
-          <div class="yt-poster" aria-hidden="true"></div>
-          <iframe class="yt-embed" title="YouTube" loading="lazy"></iframe>
-          <button type="button" class="vid-midplay" aria-label="Lire la vidéo">
-            <span class="play-ring">
-              <svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg>
-            </span>
-          </button>
-        </div>
+        <video class="vid-native" autoplay muted loop playsinline preload="metadata">
+          <source src="${v.videoUrl}" type="video/mp4">
+        </video>
+        <button type="button" class="vid-sound" aria-label="Activer le son">
+          <svg class="ico-mute" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M3 9v6h4l5 5V4L7 9H3z" opacity=".6"/>
+            <line x1="16" y1="9" x2="22" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <line x1="22" y1="9" x2="16" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <svg class="ico-sound" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="display:none">
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+          </svg>
+        </button>
         <div class="vid-ov">
           <div class="vid-cat">${v.cat}</div>
           <div class="vid-name">${lang==='fr'?v.fr:v.en}</div>
         </div>`;
+
+      const video = card.querySelector('.vid-native');
+      const btn = card.querySelector('.vid-sound');
+      const icoMute = card.querySelector('.ico-mute');
+      const icoSound = card.querySelector('.ico-sound');
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        if (video.muted) {
+          document.querySelectorAll('.vid-native').forEach(vid => { vid.muted = true; });
+          document.querySelectorAll('.vid-sound').forEach(b => {
+            b.querySelector('.ico-mute').style.display = '';
+            b.querySelector('.ico-sound').style.display = 'none';
+            b.classList.remove('is-on');
+          });
+          video.muted = false;
+          icoMute.style.display = 'none';
+          icoSound.style.display = '';
+          btn.classList.add('is-on');
+        } else {
+          video.muted = true;
+          icoMute.style.display = '';
+          icoSound.style.display = 'none';
+          btn.classList.remove('is-on');
+        }
+      });
     } else {
       card.innerHTML = `
         <div class="vid-num">0${i+1}</div>
@@ -1206,11 +1193,6 @@ function buildVideos() {
         </div>`;
     }
 
-    if (v.youtubeId) {
-      wireYoutubeEmbedCard(card, v);
-    }
-
-    // hover curseur
     card.addEventListener('mouseenter', () => document.body.classList.add('hov'));
     card.addEventListener('mouseleave', () => document.body.classList.remove('hov'));
     g.appendChild(card);
@@ -1238,6 +1220,7 @@ function buildServices() {
   });
   checkAnim();
 }
+
 /* ════════════════════════════════
    FAQ ACCORDION
 ════════════════════════════════ */
