@@ -3,7 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfolio — Monteur Vidéo</title>
+
+<!-- ═══ SEO / PARTAGE ═══ -->
+<title>Midnight Scale — Monteur vidéo short-form</title>
+<meta name="description" content="Monteur vidéo short-form pour créateurs et marques. Reels, Shorts et TikToks conçus pour convertir votre audience en clients.">
+<link rel="canonical" href="https://midnightscale.com/">
+
+<!-- Open Graph (Instagram, WhatsApp, LinkedIn, Facebook) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://midnightscale.com/">
+<meta property="og:site_name" content="Midnight Scale">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Midnight Scale — Monteur vidéo short-form">
+<meta property="og:description" content="Des vidéos courtes qui transforment votre audience en clients.">
+<meta property="og:image" content="https://midnightscale.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Midnight Scale — Monteur vidéo short-form">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Midnight Scale — Monteur vidéo short-form">
+<meta name="twitter:description" content="Des vidéos courtes qui transforment votre audience en clients.">
+<meta name="twitter:image" content="https://midnightscale.com/og-image.png">
+
+<meta name="theme-color" content="#08070A">
+<link rel="icon" href="Logo-MS.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://res.cloudinary.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -97,6 +126,13 @@ body.hov #cur-ring{border-color:var(--rose);width:44px;height:44px}
 }
 .nav-links a:hover{color:var(--rose-light)}
 .nav-links a:hover::after{width:100%}
+
+/* Focus clavier visible (accessibilité) */
+a:focus-visible,button:focus-visible,.accordion-header:focus-visible{
+  outline:2px solid var(--rose);
+  outline-offset:3px;
+  border-radius:3px;
+}
 
 /* MAIN */
 main{position:relative;z-index:1}
@@ -620,6 +656,13 @@ footer{
   .vid-sound{opacity:1;width:32px;height:32px;bottom:10px;right:10px}
 }
 
+/* Respect du réglage système "réduire les animations" */
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;scroll-behavior:auto !important}
+  #bgc{display:none}
+}
+
 /* FAQ */
 #faq{
   padding:120px 7vw 80px;
@@ -737,7 +780,7 @@ footer{
 
 <div id="cur"></div>
 <div id="cur-ring"></div>
-<canvas id="bgc"></canvas>
+<canvas id="bgc" aria-hidden="true"></canvas>
 <button id="langbtn" onclick="window.setLang(window.lang==='fr'?'en':'fr')">EN</button>
 
 <!-- NAV -->
@@ -828,10 +871,11 @@ footer{
     <p class="ab-body anim d2" data-fr="Je ne suis pas un monteur généraliste. Je me suis spécialisé dans la niche de la séduction et de la sexologie parce que je comprends les enjeux : la confiance, la désirabilité, la crédibilité. Vos clients ont besoin de vous ressentir avant d'acheter. Mes montages créent ce pont." data-en="I'm not a generalist editor. I specialized in seduction and sexology because I understand the stakes: trust, desirability, credibility. Your clients need to feel you before they buy. My edits build that bridge.">
       Je ne suis pas un monteur généraliste. Je me suis spécialisé dans la niche de la séduction et de la sexologie parce que je comprends les enjeux : la confiance, la désirabilité, la crédibilité. Vos clients ont besoin de vous ressentir avant d'acheter. Mes montages créent ce pont.
     </p>
+    <!-- STAT 3 : remplace "∞ Impact visé" par une donnée réelle. Ajuste le chiffre si besoin. -->
     <div class="ab-stats anim d3">
       <div><div class="stat-n">20+</div><div class="stat-l" data-fr="Projets réalisés" data-en="Projects done">Projets réalisés</div></div>
       <div><div class="stat-n">100%</div><div class="stat-l" data-fr="Niche ciblée" data-en="Niche focused">Niche ciblée</div></div>
-      <div><div class="stat-n">∞</div><div class="stat-l" data-fr="Impact visé" data-en="Impact driven">Impact visé</div></div>
+      <div><div class="stat-n">3</div><div class="stat-l" data-fr="Révisions incluses" data-en="Revisions included">Révisions incluses</div></div>
     </div>
   </div>
   <div class="anim-r">
@@ -856,27 +900,27 @@ footer{
   <div class="faq-container">
     <div class="faq-questions">
       <div class="accordion-item">
-        <div class="accordion-header">Comment se passe la communication durant le projet ?</div>
+        <div class="accordion-header" tabindex="0" role="button" aria-expanded="false">Comment se passe la communication durant le projet ?</div>
         <div class="accordion-content">On reste en contact via WhatsApp ou email tout au long du projet. Je t'envoie une première version, tu me fais tes retours, et on affine ensemble jusqu'à ce que tu sois 100% satisfait.</div>
       </div>
       <div class="accordion-item">
-        <div class="accordion-header">Et si je ne suis pas satisfait du résultat ?</div>
+        <div class="accordion-header" tabindex="0" role="button" aria-expanded="false">Et si je ne suis pas satisfait du résultat ?</div>
         <div class="accordion-content">Je propose plusieurs rounds de révisions inclus dans chaque projet. Mon objectif est que tu sois fier de chaque vidéo — on travaille ensemble jusqu'à ce que ce soit parfait.</div>
       </div>
       <div class="accordion-item">
-        <div class="accordion-header">Quel est ton délai de livraison ?</div>
+        <div class="accordion-header" tabindex="0" role="button" aria-expanded="false">Quel est ton délai de livraison ?</div>
         <div class="accordion-content">Le délai dépend entièrement du projet : sa complexité, le nombre de vidéos, et les retours demandés. Chaque projet est unique et je m'adapte à tes besoins. Contacte-moi directement pour avoir une estimation personnalisée.</div>
       </div>
       <div class="accordion-item">
-        <div class="accordion-header">Tu travailles avec quel type de contenu ?</div>
+        <div class="accordion-header" tabindex="0" role="button" aria-expanded="false">Tu travailles avec quel type de contenu ?</div>
         <div class="accordion-content">Je travaille principalement sur des Reels, Shorts et TikToks. Tu m'envoies tes rushs (vidéos brutes), et je m'occupe du montage, des sous-titres, de la musique et des effets.</div>
       </div>
       <div class="accordion-item">
-        <div class="accordion-header">Comment travaille-t-on ensemble concrètement ?</div>
+        <div class="accordion-header" tabindex="0" role="button" aria-expanded="false">Comment travaille-t-on ensemble concrètement ?</div>
         <div class="accordion-content">Tout commence par un appel découverte gratuit pour comprendre ton univers, tes objectifs et ton audience. Ensuite je te propose une offre sur mesure, et on démarre dès que tu es prêt.</div>
       </div>
       <div class="accordion-item">
-        <div class="accordion-header">Pourquoi te spécialiser dans la séduction et la sexologie ?</div>
+        <div class="accordion-header" tabindex="0" role="button" aria-expanded="false">Pourquoi te spécialiser dans la séduction et la sexologie ?</div>
         <div class="accordion-content">Parce que c'est une niche qui demande une sensibilité particulière. Il faut comprendre ton univers pour le retranscrire correctement en vidéo — et c'est exactement ce que je fais.</div>
       </div>
     </div>
@@ -913,7 +957,7 @@ footer{
     <a href="mailto:thibaultbonnefond@midnightscale.com" class="ct-email anim d2">thibaultbonnefond@midnightscale.com</a>
     <div class="ct-row anim d3">
       <a href="#" class="btn-p open-contact-options">
-        <span data-fr="Écrire un message" data-en="Écrire un message">Écrire un message</span>
+        <span data-fr="Écrire un message" data-en="Write a message">Écrire un message</span>
         <span>↗</span>
       </a>
       <a href="#videos" class="btn-o" data-fr="Voir le portfolio" data-en="View portfolio">Voir le portfolio</a>
@@ -928,7 +972,7 @@ footer{
     <div class="ft-logo"><img src="Logo-MS.png" alt="Midnight Scale logo"></div>
     <span data-fr="Midnight Scale" data-en="Midnight Scale">Midnight Scale</span>
   </div>
-  <span data-fr="© 2025 — Monteur vidéo" data-en="© 2025 — Video editor">© 2025 — Monteur vidéo</span>
+  <span data-fr="© 2026 — Monteur vidéo" data-en="© 2026 — Video editor">© 2026 — Monteur vidéo</span>
 </footer>
 
 <div class="contact-modal" id="contact-modal">
@@ -944,6 +988,13 @@ footer{
 </div>
 
 <script>
+/* ════════════════════════════════
+   DÉTECTION APPAREIL / PRÉFÉRENCES
+════════════════════════════════ */
+const IS_TOUCH = window.matchMedia('(hover:none)').matches;
+const IS_SMALL = window.matchMedia('(max-width:768px)').matches;
+const REDUCED  = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
 /* ════════════════════════════════
    CURSEUR CUSTOM
 ════════════════════════════════ */
@@ -977,10 +1028,11 @@ document.querySelectorAll('a, button, .vid-card, .srv-item').forEach(el => {
 
 /* ════════════════════════════════
    FOND ANIMÉ — PARTICULES ROSES
+   Allégé sur mobile, en pause hors écran
 ════════════════════════════════ */
 const canvas = document.getElementById('bgc');
 const ctx    = canvas.getContext('2d');
-let W, H;
+let W, H, bgRunning = false;
 
 function resize() {
   W = canvas.width  = window.innerWidth;
@@ -989,9 +1041,12 @@ function resize() {
 resize();
 window.addEventListener('resize', resize);
 
-const pts = Array.from({length:72}, () => ({
-  x:  Math.random() * 1920,
-  y:  Math.random() * 1080,
+const PT_COUNT  = IS_SMALL ? 26 : 72;
+const LINK_DIST = IS_SMALL ? 72 : 95;
+
+const pts = Array.from({length:PT_COUNT}, () => ({
+  x:  Math.random() * window.innerWidth,
+  y:  Math.random() * window.innerHeight,
   vx: (Math.random() - .5) * .2,
   vy: (Math.random() - .5) * .2,
   r:  Math.random() * 1.3 + .3,
@@ -1002,12 +1057,13 @@ let pmx = 400, pmy = 300;
 document.addEventListener('mousemove', e => { pmx = e.clientX; pmy = e.clientY; });
 
 function drawBg() {
+  if (!bgRunning) return;
   ctx.clearRect(0, 0, W, H);
 
   pts.forEach(p => {
     const dx = p.x - pmx, dy = p.y - pmy;
     const d  = Math.hypot(dx, dy);
-    if (d < 200) {
+    if (d < 200 && d > 0) {
       const f = (200 - d) / 200;
       p.vx += (dx / d) * f * .55;
       p.vy += (dy / d) * f * .55;
@@ -1026,11 +1082,11 @@ function drawBg() {
   for (let i = 0; i < pts.length; i++) {
     for (let j = i+1; j < pts.length; j++) {
       const d = Math.hypot(pts[i].x-pts[j].x, pts[i].y-pts[j].y);
-      if (d < 95) {
+      if (d < LINK_DIST) {
         ctx.beginPath();
         ctx.moveTo(pts[i].x, pts[i].y);
         ctx.lineTo(pts[j].x, pts[j].y);
-        ctx.strokeStyle = `rgba(196,96,122,${.055*(1-d/95)})`;
+        ctx.strokeStyle = `rgba(196,96,122,${.055*(1-d/LINK_DIST)})`;
         ctx.lineWidth = .45;
         ctx.stroke();
       }
@@ -1045,7 +1101,15 @@ function drawBg() {
 
   requestAnimationFrame(drawBg);
 }
-drawBg();
+
+function startBg(){ if (!bgRunning && !REDUCED) { bgRunning = true; drawBg(); } }
+function stopBg(){ bgRunning = false; }
+
+if (!REDUCED) startBg();
+/* Pause quand l'onglet est en arrière-plan : économie batterie/CPU */
+document.addEventListener('visibilitychange', () => {
+  document.hidden ? stopBg() : startBg();
+});
 
 /* ════════════════════════════════
    ANIMATIONS AU SCROLL
@@ -1073,14 +1137,16 @@ window.addEventListener('scroll', () => {
 
 /* ════════════════════════════════
    DONNÉES — VIDÉOS (Cloudinary)
+   Pour changer une pièce : remplace videoUrl par la nouvelle URL Cloudinary.
+   Le poster (miniature) est généré automatiquement par Cloudinary.
 ════════════════════════════════ */
 const VIDEOS = [
   { fr:'Exciter vraiment les femmes', en:'Truly arouse women', cat:'Séduction', tag:'Short', videoUrl:'https://res.cloudinary.com/dbcqlmdai/video/upload/q_auto,f_auto/excite-vraiment-les-femmes_ih3bcb.mp4' },
   { fr:'La fellation', en:'Oral pleasure', cat:'Sexologie', tag:'Short', videoUrl:'https://res.cloudinary.com/dbcqlmdai/video/upload/q_auto,f_auto/la-fellation_jusi9p.mp4' },
   { fr:'Rendre une femme accro', en:'Make a woman addicted', cat:'Séduction', tag:'Short', videoUrl:'https://res.cloudinary.com/dbcqlmdai/video/upload/q_auto,f_auto/rendre-accro-femme_wlegss.mp4' },
   { fr:'La honte', en:'The shame', cat:'Sexologie', tag:'Short', videoUrl:'https://res.cloudinary.com/dbcqlmdai/video/upload/q_auto,f_auto/la-honte_jmklnt.mp4' },
-  { fr:'Travailler seul/e ou non', en:'Common fantasies', cat:'Sexologie', tag:'Short', videoUrl:'https://res.cloudinary.com/dbcqlmdai/video/upload/q_auto,f_auto/fantasmes-les-plus-repandus_ubv4xm.mp4' },
-  { fr:'Comportement toxique', en:'Surprising consultations', cat:'Sexologie', tag:'Short', videoUrl:'https://res.cloudinary.com/dbcqlmdai/video/upload/q_auto,f_auto/les-consultations-etonnantes_bwouwc.mp4' },
+  { fr:'Les fantasmes les plus répandus', en:'Common fantasies', cat:'Sexologie', tag:'Short', videoUrl:'https://res.cloudinary.com/dbcqlmdai/video/upload/q_auto,f_auto/fantasmes-les-plus-repandus_ubv4xm.mp4' },
+  { fr:'Les consultations étonnantes', en:'Surprising consultations', cat:'Sexologie', tag:'Short', videoUrl:'https://res.cloudinary.com/dbcqlmdai/video/upload/q_auto,f_auto/les-consultations-etonnantes_bwouwc.mp4' },
 ];
 
 const SERVICES = [
@@ -1104,6 +1170,13 @@ const SERVICES = [
   }
 ];
 
+/* Génère l'URL de la miniature à partir de l'URL vidéo Cloudinary */
+function posterFrom(url) {
+  try {
+    return url.replace('/upload/', '/upload/so_1/').replace(/\.mp4$/i, '.jpg');
+  } catch (e) { return ''; }
+}
+
 /* ════════════════════════════════
    LANGUE
 ════════════════════════════════ */
@@ -1111,6 +1184,8 @@ var lang = 'fr';
 
 function setLang(l) {
   lang = l;
+  window.lang = l;
+  document.documentElement.lang = l;
   document.getElementById('langbtn').textContent = lang === 'fr' ? 'EN' : 'FR';
   document.querySelectorAll('[data-fr]').forEach(el => {
     el.textContent = el.dataset[lang] || el.dataset.fr;
@@ -1119,6 +1194,30 @@ function setLang(l) {
   buildServices();
 }
 window.setLang = setLang;
+window.lang = lang;
+
+/* ════════════════════════════════
+   LECTURE À LA DEMANDE (IntersectionObserver)
+   Les vidéos ne se chargent et ne jouent que si elles sont visibles.
+   Économise la bande passante Cloudinary et la batterie mobile.
+════════════════════════════════ */
+const videoObserver = ('IntersectionObserver' in window)
+  ? new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const v = entry.target;
+        if (entry.isIntersecting) {
+          if (!v.dataset.loaded) {
+            v.load();
+            v.dataset.loaded = '1';
+          }
+          const p = v.play();
+          if (p && p.catch) p.catch(() => {});
+        } else {
+          v.pause();
+        }
+      });
+    }, { rootMargin: '250px 0px', threshold: 0.15 })
+  : null;
 
 /* ════════════════════════════════
    CONSTRUCTION DES CARTES VIDÉOS (Cloudinary)
@@ -1132,18 +1231,21 @@ function buildVideos() {
     card.style.transitionDelay = (i * .07) + 's';
 
     if (v.videoUrl) {
+      const poster = posterFrom(v.videoUrl);
+      const num = String(i+1).padStart(2, '0');
       card.innerHTML = `
-        <div class="vid-num">0${i+1}</div>
-        <video class="vid-native" autoplay muted loop playsinline preload="metadata">
+        <div class="vid-num">${num}</div>
+        <video class="vid-native" muted loop playsinline preload="none"
+               poster="${poster}" aria-label="${lang==='fr'?v.fr:v.en}">
           <source src="${v.videoUrl}" type="video/mp4">
         </video>
         <button type="button" class="vid-sound" aria-label="Activer le son">
-          <svg class="ico-mute" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <svg class="ico-mute" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
             <path d="M3 9v6h4l5 5V4L7 9H3z" opacity=".6"/>
             <line x1="16" y1="9" x2="22" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
             <line x1="22" y1="9" x2="16" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           </svg>
-          <svg class="ico-sound" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="display:none">
+          <svg class="ico-sound" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="display:none" aria-hidden="true">
             <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
           </svg>
         </button>
@@ -1157,6 +1259,14 @@ function buildVideos() {
       const icoMute = card.querySelector('.ico-mute');
       const icoSound = card.querySelector('.ico-sound');
 
+      video.muted = true;
+      if (videoObserver) {
+        videoObserver.observe(video);
+      } else {
+        video.setAttribute('autoplay','');
+        video.load();
+      }
+
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         e.preventDefault();
@@ -1166,21 +1276,26 @@ function buildVideos() {
             b.querySelector('.ico-mute').style.display = '';
             b.querySelector('.ico-sound').style.display = 'none';
             b.classList.remove('is-on');
+            b.setAttribute('aria-label','Activer le son');
           });
           video.muted = false;
+          const p = video.play();
+          if (p && p.catch) p.catch(() => {});
           icoMute.style.display = 'none';
           icoSound.style.display = '';
           btn.classList.add('is-on');
+          btn.setAttribute('aria-label','Couper le son');
         } else {
           video.muted = true;
           icoMute.style.display = '';
           icoSound.style.display = 'none';
           btn.classList.remove('is-on');
+          btn.setAttribute('aria-label','Activer le son');
         }
       });
     } else {
       card.innerHTML = `
-        <div class="vid-num">0${i+1}</div>
+        <div class="vid-num">${String(i+1).padStart(2,'0')}</div>
         <div class="vid-placeholder">
           <div class="play-ring">
             <svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg>
@@ -1225,9 +1340,14 @@ function buildServices() {
    FAQ ACCORDION
 ════════════════════════════════ */
 document.querySelectorAll('.accordion-header').forEach(header => {
-  header.addEventListener('click', () => {
+  const toggle = () => {
     const item = header.parentElement;
     item.classList.toggle('active');
+    header.setAttribute('aria-expanded', item.classList.contains('active') ? 'true' : 'false');
+  };
+  header.addEventListener('click', toggle);
+  header.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
   });
 });
 
@@ -1252,6 +1372,10 @@ contactModal.addEventListener('click', e => {
   if (e.target === contactModal) {
     contactModal.classList.remove('show');
   }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') contactModal.classList.remove('show');
 });
 
 // Init
