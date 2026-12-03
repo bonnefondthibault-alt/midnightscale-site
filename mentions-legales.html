@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#06070c">
+<title>Mentions légales | Midnight Studio</title>
+<link rel="icon" type="image/png" href="Logo-MS.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&family=Onest:wght@300..700&display=swap">
+<style>
+:root{
+  --night:#06070c; --line:#222536; --moon:#efebe2; --text:#bab7c4; --dim:#7d7c8f; --amber:#f5a742;
+  --display:'Archivo','Arial Black','Helvetica Neue',Arial,sans-serif;
+  --body:'Onest','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --mono:'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace;
+  --gut:clamp(20px,5vw,64px);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--night);color:var(--moon);font-family:var(--body);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+header{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;padding:calc(22px + env(safe-area-inset-top,0px)) var(--gut) 18px;border-bottom:1px solid var(--line)}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-stretch:125%;font-weight:800;font-size:14px;letter-spacing:.06em;text-decoration:none;white-space:nowrap}
+.logo b{font-weight:800;color:var(--amber)}
+.moon{width:15px;height:15px;border-radius:50%;box-shadow:inset 5px -2px 0 0 var(--amber);transform:rotate(-18deg);flex:none}
+.back{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text);text-decoration:none;transition:color .2s}
+.back:hover{color:var(--amber)}
+main{max-width:760px;padding:clamp(48px,8vw,88px) var(--gut) clamp(64px,9vw,104px)}
+h1{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(32px,6vw,60px);line-height:1;letter-spacing:-.03em;margin-bottom:clamp(36px,6vw,56px)}
+section{padding:26px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--amber);margin-bottom:14px}
+p,li{color:var(--text);max-width:65ch;overflow-wrap:anywhere}
+p+p,p+ul,ul+p{margin-top:12px}
+ul{list-style:none;display:grid;gap:10px}
+li{padding-left:18px;position:relative}
+li::before{content:'';position:absolute;left:0;top:.72em;width:8px;height:1px;background:var(--amber)}
+strong{color:var(--moon);font-weight:600}
+dl{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:8px 22px;margin-top:14px}
+dt{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding-top:4px}
+dd{color:var(--moon);overflow-wrap:anywhere}
+.maj{margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--dim)}
+@media(max-width:520px){dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:10px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="./"><i class="moon"></i><span>MIDNIGHT <b>STUDIO</b></span></a>
+  <a class="back" href="./">← Retour au site</a>
+</header>
+<main>
+  <h1>Mentions légales</h1>
+
+  <section>
+    <h2>Éditeur du site</h2>
+    <p>Midnight Studio est le nom commercial de l'activité de montage vidéo de <strong>Thibault Bonnefond</strong>, entrepreneur individuel (micro-entrepreneur).</p>
+    <dl>
+      <dt>SIRET</dt><dd>104 896 410 00016</dd>
+      <dt>TVA</dt><dd>Non applicable, article 293 B du CGI</dd>
+      <dt>Contact</dt><dd>thibaultbonnefond@midnightscale.com</dd>
+      <dt>Directeur de la publication</dt><dd>Thibault Bonnefond</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Hébergement</h2>
+    <p>Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis.<br>vercel.com</p>
+  </section>
+
+  <section>
+    <h2>Propriété intellectuelle</h2>
+    <p>Le design, les textes et le code de ce site appartiennent à l'éditeur.</p>
+    <p>Les vidéos et les miniatures présentées restent la propriété de leurs créateurs. Elles sont affichées depuis YouTube, comme références de travail.</p>
+  </section>
+
+  <section>
+    <h2>Données personnelles</h2>
+    <ul>
+      <li>Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience.</li>
+      <li>Le formulaire de contact transmet votre message par email via le service FormSubmit (formsubmit.co). Rien n'est enregistré sur ce site.</li>
+      <li>Les informations que vous envoyez par mail servent uniquement à répondre à votre demande. Elles ne sont transmises à personne.</li>
+      <li>Vous pouvez demander l'accès à vos données, leur rectification ou leur suppression en écrivant à l'adresse de contact ci-dessus. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Services tiers</h2>
+    <ul>
+      <li>Les polices sont chargées depuis Google Fonts et les miniatures depuis YouTube. Ces services reçoivent votre adresse IP au chargement de la page.</li>
+      <li>Les vidéos se lisent avec le lecteur YouTube en mode confidentialité renforcée. YouTube peut déposer des cookies à partir du moment où une vidéo se lit, y compris l'aperçu muet qui démarre au survol d'une miniature.</li>
+    </ul>
+    <p class="maj">Dernière mise à jour : 11 octobre 2026</p>
+  </section>
+</main>
+</body>
+</html>
