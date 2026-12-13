@@ -223,6 +223,16 @@ h2{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(
 @media(max-width:640px){.card.soon:last-child:nth-child(odd) .soon-bg{align-items:flex-start;padding:16px 16px 0 0}}
 .work-note{margin-top:22px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--dim)}
 
+.d3-wrap{margin-top:clamp(48px,6vw,76px)}
+.d3-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.d3{margin:0}
+.d3-v{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;border:1px solid var(--line)}
+.d3-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.d3-lab{position:absolute;top:12px;left:12px;z-index:2;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:4px 10px;background:rgba(4,5,9,.82);border:1px solid rgba(255,255,255,.14);color:var(--amber)}
+.d3 figcaption{margin-top:12px}
+.d3 figcaption b{display:block;font-size:16px;font-weight:600}
+.d3 figcaption span{display:block;font-size:14px;color:var(--text);margin-top:4px}
+@media(max-width:760px){.d3-grid{grid-template-columns:minmax(0,1fr)}}
 /* avant / après */
 .ba-wrap{margin-top:clamp(48px,6vw,76px);max-width:1040px}
 .sub-head{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-bottom:20px}
@@ -490,6 +500,20 @@ footer{padding:28px var(--gut) calc(28px + env(safe-area-inset-bottom,0px));disp
     </div>
     <p class="slot-note" id="baNote" hidden>Aperçu uniquement : exemple fait avec une miniature. Ce bloc n'apparaîtra sur le site qu'une fois tes deux clips fournis.</p>
   </div>
+
+  <div class="d3-wrap reveal" id="d3Wrap">
+    <div class="sub-head"><span class="sub-t" data-en="3D motion design">Motion design 3D</span><span class="sub-d" data-en="Scenes built in Blender for the story, then finished in DaVinci Resolve.">Des scènes créées dans Blender pour le récit, puis finies dans DaVinci Resolve.</span></div>
+    <div class="d3-grid">
+      <figure class="d3">
+        <div class="d3-v"><video src="videos/blender-chambre-close.mp4" poster="videos/blender-chambre-close.jpg" muted loop playsinline preload="none" aria-label="Démo 3D : la chambre close"></video><span class="d3-lab" data-en="True crime">True crime</span></div>
+        <figcaption><b data-en="The locked room">La chambre close</b><span data-en="Reconstruction of a fictional case: the camera walks through the house and the clues light up one by one.">Reconstitution d’une affaire fictive : la caméra traverse la maison et les indices s’allument un par un.</span></figcaption>
+      </figure>
+      <figure class="d3">
+        <div class="d3-v"><video src="videos/blender-suez.mp4" poster="videos/blender-suez.jpg" muted loop playsinline preload="none" aria-label="Démo 3D : l’Ever Given à Suez"></video><span class="d3-lab" data-en="Geopolitics">Géopolitique</span></div>
+        <figcaption><b data-en="The Ever Given in Suez">L’Ever Given à Suez</b><span data-en="March 2021: a flight over the map down to the container ship stuck across the canal.">Mars 2021 : un survol de la carte jusqu’au porte-conteneurs coincé en travers du canal.</span></figcaption>
+      </figure>
+    </div>
+  </div>
 </section>
 
 <section id="temoignages" data-chapter hidden>
@@ -544,7 +568,7 @@ footer{padding:28px var(--gut) calc(28px + env(safe-area-inset-bottom,0px));disp
       <div class="bloc b reveal d1">
         <h3 data-en="The finish">La finition</h3>
         <p data-en="What makes people believe it: motion design, sound design, mix and color grade, built with the edit rather than added at the end.">Ce qui fait qu'on y croit : motion design, sound design, mixage et étalonnage, pensés avec le montage plutôt qu'ajoutés à la fin.</p>
-        <div class="chips"><span class="chip">DaVinci Resolve</span><span class="chip">Fusion</span><span class="chip">Fairlight</span><span class="chip" data-en="Color grade">Étalonnage</span><span class="chip" data-en="Mix">Mixage</span></div>
+        <div class="chips"><span class="chip">DaVinci Resolve</span><span class="chip">Fusion</span><span class="chip">Fairlight</span><span class="chip">Blender 3D</span><span class="chip" data-en="Color grade">Étalonnage</span><span class="chip" data-en="Mix">Mixage</span></div>
       </div>
     </div>
   </div>
@@ -1031,6 +1055,12 @@ function applyLang(){
 langBtn.addEventListener('click',()=>{ LANG=LANG==='en'?'fr':'en'; try{ localStorage.setItem('ms-lang',LANG); }catch(e){} applyLang(); });
 applyLang();
 initReveal();
+
+/* démos 3D : lecture quand visibles */
+(()=>{const vs=document.querySelectorAll('.d3-v video'); if(!vs.length) return;
+ if(!('IntersectionObserver' in window)){vs.forEach(v=>{v.preload='auto';v.play().catch(()=>{})});return;}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target; if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})} else v.pause()}),{threshold:.35});
+ vs.forEach(v=>io.observe(v));})();
 </script>
 </body>
 </html>
