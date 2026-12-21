@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Midnight Studio : campagnes de clipping pour les sorties du divertissement francophone. Des centaines de clippers publient vos meilleurs moments sur TikTok, Reels et Shorts.">
+<meta name="theme-color" content="#06070c">
+<title>Clipping | Midnight Studio</title>
+<link rel="icon" type="image/png" href="Logo-MS.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&family=Onest:wght@300..700&display=swap">
+<style>
+:root{
+  --night:#06070c; --ink:#0b0d15; --panel:#11131d; --line:#222536;
+  --moon:#efebe2; --text:#bab7c4; --dim:#7d7c8f;
+  --amber:#f5a742; --amber-rgb:245,167,66; --blue:#7f9bff; --blue-rgb:127,155,255;
+  --display:'Archivo','Arial Black','Helvetica Neue',Arial,sans-serif;
+  --body:'Onest','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --mono:'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace;
+  --gut:clamp(20px,5vw,64px);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--night);color:var(--moon);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;counter-reset:ch}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+::selection{background:rgba(var(--amber-rgb),.35);color:var(--moon)}
+
+header{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;padding:calc(22px + env(safe-area-inset-top,0px)) var(--gut) 18px;border-bottom:1px solid var(--line)}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-stretch:125%;font-weight:800;font-size:14px;letter-spacing:.06em;text-decoration:none;white-space:nowrap}
+.logo b{font-weight:800;color:var(--amber)}
+.moon{width:15px;height:15px;border-radius:50%;box-shadow:inset 5px -2px 0 0 var(--amber);transform:rotate(-18deg);flex:none}
+.back{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text);text-decoration:none;transition:color .2s}
+.back:hover{color:var(--amber)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:clamp(56px,9vw,112px) var(--gut) clamp(64px,9vw,104px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(36px,5vw,72px);align-items:center}
+.hero::before{content:'';position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(ellipse 50% 70% at 100% 30%,rgba(var(--amber-rgb),.10) 0%,transparent 64%),
+  radial-gradient(ellipse 40% 50% at 0% 95%,rgba(var(--blue-rgb),.08) 0%,transparent 62%),var(--night)}
+.eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.eyebrow i{width:30px;height:1px;background:var(--amber);flex:none}
+.eyebrow span{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);font-weight:500}
+h1{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(36px,5.6vw,84px);line-height:.95;letter-spacing:-.035em;margin-bottom:26px;text-wrap:balance}
+h1 span{display:block}
+h1 .l2{color:var(--amber)}
+.hero-sub{max-width:52ch;font-size:16.5px;line-height:1.75;color:var(--text);margin-bottom:32px}
+.hero-sub strong{color:var(--moon);font-weight:600}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 30px;font-family:var(--mono);font-weight:700;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;transition:transform .2s,box-shadow .2s}
+.btn-main{background:var(--amber);color:#14100a}
+.btn-main::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.28);transform:translateX(-101%);transition:transform .35s ease}
+.btn-main:hover::before{transform:translateX(0)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(var(--amber-rgb),.28)}
+.btn-main span{position:relative}
+
+/* une vidéo, des clips partout */
+.fan{position:relative;display:grid;gap:16px}
+.src{position:relative;aspect-ratio:16/9;border:1px solid var(--line);background:
+  radial-gradient(ellipse 70% 80% at 72% 26%,rgba(var(--amber-rgb),.17) 0%,transparent 66%),
+  repeating-linear-gradient(-45deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px),var(--panel)}
+.src b,.tile b{position:absolute;top:10px;left:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:3px 8px;background:var(--amber);color:#14100a}
+.src em{position:absolute;bottom:10px;right:12px;font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:rgba(var(--amber-rgb),.9);font-variant-numeric:tabular-nums}
+.src i{position:absolute;left:12px;right:70px;bottom:16px;height:2px;background:rgba(255,255,255,.1)}
+.src i::after{content:'';position:absolute;inset:0 62% 0 0;background:var(--amber)}
+.split{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.split::before,.split::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,var(--line),transparent)}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.tile{position:relative;aspect-ratio:9/16;border:1px solid var(--line);background:linear-gradient(to top,rgba(4,5,9,.9),transparent 60%),var(--panel);opacity:0;transform:translateY(14px);animation:up .7s cubic-bezier(.2,.7,.2,1) forwards}
+.tile:nth-child(3n+2){border-color:rgba(var(--blue-rgb),.35)}
+.tile b{top:6px;left:6px;font-size:7.5px;letter-spacing:.08em;padding:2px 5px}
+.tile:nth-child(3n+2) b{background:var(--blue);color:#080b1c}
+.tile:nth-child(3n) b{background:var(--moon)}
+.tile span{position:absolute;left:6px;right:6px;bottom:8px;height:2px;background:rgba(255,255,255,.12)}
+.tile:nth-child(1){animation-delay:.15s}.tile:nth-child(2){animation-delay:.22s}.tile:nth-child(3){animation-delay:.29s}
+.tile:nth-child(4){animation-delay:.36s}.tile:nth-child(5){animation-delay:.43s}.tile:nth-child(6){animation-delay:.5s}
+.tile:nth-child(7){animation-delay:.57s}.tile:nth-child(8){animation-delay:.64s}.tile:nth-child(9){animation-delay:.71s}
+.tile:nth-child(10){animation-delay:.78s}.tile:nth-child(11){animation-delay:.85s}.tile:nth-child(12){animation-delay:.92s}
+@keyframes up{to{opacity:1;transform:translateY(0)}}
+.fan-lab{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between;gap:12px}
+
+/* sections */
+section{padding:clamp(64px,8vw,104px) var(--gut);border-top:1px solid var(--line)}
+section.alt{background:var(--ink)}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:clamp(32px,4.5vw,52px)}
+.sec-num{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);font-weight:500;white-space:nowrap}
+.sec-num::before{counter-increment:ch;content:'CH. ' counter(ch,decimal-leading-zero)}
+h2{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(26px,4vw,50px);line-height:1;letter-spacing:-.03em;text-wrap:balance}
+.sec-line{flex:1;height:1px;background:linear-gradient(to right,rgba(var(--amber-rgb),.28),transparent);align-self:center;min-width:20px}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.step{position:relative;padding:26px 26px 30px 0;border-bottom:1px solid var(--line)}
+.step+.step{padding-left:26px;border-left:1px solid var(--line)}
+.step::before{content:'';position:absolute;top:-1px;left:0;width:44px;height:2px;background:var(--amber)}
+.step:nth-child(2)::before{background:var(--blue)}
+.step+.step::before{left:26px}
+.step-n{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--dim);margin-bottom:14px}
+.step p{font-size:15.5px;line-height:1.7;color:var(--moon);max-width:34ch}
+
+.blocs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.bloc{position:relative;padding:26px 26px 24px 30px;border:1px solid var(--line);transition:border-color .3s}
+.bloc::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--amber)}
+.bloc.b::before{background:var(--blue)}
+.bloc:hover{border-color:rgba(var(--amber-rgb),.4)}
+.bloc.b:hover{border-color:rgba(var(--blue-rgb),.45)}
+.bloc h3{font-family:var(--display);font-stretch:112%;font-weight:700;font-size:19px;letter-spacing:-.01em;margin-bottom:10px}
+.bloc p{font-size:14.5px;line-height:1.7;color:var(--text)}
+
+.rates{border-top:1px solid var(--line);max-width:980px}
+.rate{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 28px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.rate h3{font-family:var(--display);font-stretch:112%;font-weight:700;font-size:clamp(17px,1.8vw,21px);letter-spacing:-.01em}
+.rate p{font-size:14.5px;color:var(--text);margin-top:3px}
+.rate-p{font-family:var(--mono);font-size:clamp(18px,2vw,24px);font-weight:500;color:var(--amber);white-space:nowrap;text-align:right}
+.rate:nth-child(even) .rate-p{color:var(--blue)}
+.rate-p small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:400;margin-bottom:2px}
+.rates-note{margin-top:22px;font-size:14px;color:var(--dim);max-width:70ch}
+
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;max-width:1040px}
+.qa{padding:22px 0;border-top:1px solid var(--line)}
+.qa h3{font-family:var(--display);font-stretch:112%;font-weight:700;font-size:17px;letter-spacing:-.01em;margin-bottom:6px}
+.qa p{font-size:15px;color:var(--text);line-height:1.7}
+
+.end{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between}
+.end h2{max-width:16ch}
+.end p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:14px}
+
+footer{padding:28px var(--gut) calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;border-top:1px solid var(--line)}
+.foot-copy{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--dim)}
+.foot-links{display:flex;flex-wrap:wrap;gap:12px 20px}
+.foot-links a{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text);text-decoration:none;transition:color .2s}
+.foot-links a:hover{color:var(--amber)}
+
+@media(max-width:960px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .steps,.blocs{grid-template-columns:minmax(0,1fr)}
+  .step+.step{padding-left:0;border-left:none}
+  .step+.step::before{left:0}
+  .faq{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.tile:nth-child(n+9){display:none}.rate{grid-template-columns:minmax(0,1fr)}.rate-p{text-align:left}}
+@media(prefers-reduced-motion:reduce){.tile{animation:none;opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="./"><i class="moon"></i><span>MIDNIGHT <b>STUDIO</b></span></a>
+  <a class="back" href="./">← Retour au site</a>
+</header>
+
+<main>
+  <div class="hero">
+    <div>
+      <div class="eyebrow"><i></i><span>Clipping · Divertissement francophone</span></div>
+      <h1><span class="l1">Votre sortie partout</span><span class="l2">sur TikTok, Reels et Shorts.</span></h1>
+      <p class="hero-sub">Des centaines de clippers francophones publient vos meilleurs moments. <strong>Votre budget ne paie que des vues vérifiées.</strong></p>
+      <a class="btn btn-main" href="./#contact"><span>Parlons de votre prochaine sortie</span></a>
+    </div>
+    <div class="fan" aria-hidden="true">
+      <div class="src"><b>Bande-annonce</b><i></i><em>02:14</em></div>
+      <div class="split">Montée en clips</div>
+      <div class="tiles">
+        <div class="tile"><b>TikTok</b><span></span></div><div class="tile"><b>Reels</b><span></span></div><div class="tile"><b>Shorts</b><span></span></div>
+        <div class="tile"><b>TikTok</b><span></span></div><div class="tile"><b>Reels</b><span></span></div><div class="tile"><b>Shorts</b><span></span></div>
+        <div class="tile"><b>TikTok</b><span></span></div><div class="tile"><b>Reels</b><span></span></div><div class="tile"><b>Shorts</b><span></span></div>
+        <div class="tile"><b>TikTok</b><span></span></div><div class="tile"><b>Reels</b><span></span></div><div class="tile"><b>Shorts</b><span></span></div>
+      </div>
+      <div class="fan-lab"><span>Une vidéo</span><span>Des centaines de comptes</span></div>
+    </div>
+  </div>
+
+  <section class="alt">
+    <div class="sec-head"><span class="sec-num"></span><h2>Comment ça marche</h2><span class="sec-line"></span></div>
+    <div class="steps">
+      <div class="step"><div class="step-n">01</div><p>Vous nous confiez vos contenus : bande-annonce, extraits, clip, live ou podcast.</p></div>
+      <div class="step"><div class="step-n">02</div><p>Nous montons les clips modèles et lançons la campagne auprès de clippers francophones.</p></div>
+      <div class="step"><div class="step-n">03</div><p>Les clips sont publiés sur des centaines de comptes. Nous contrôlons chaque clip, vous suivez les vues.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num"></span><h2>Pourquoi Midnight Studio</h2><span class="sec-line"></span></div>
+    <div class="blocs">
+      <div class="bloc"><h3>Des clips montés, pas recopiés.</h3><p>Chaque clip a son accroche, ses sous-titres et son rythme. Les plateformes freinent les simples reposts ; nos clips sont faits pour durer.</p></div>
+      <div class="bloc b"><h3>Le divertissement francophone, rien d'autre.</h3><p>Cinéma, séries, musique, jeux vidéo, streaming.</p></div>
+      <div class="bloc"><h3>La transparence.</h3><p>Mention «&nbsp;Publicité&nbsp;» sur chaque clip, chasse aux fausses vues, rapport complet en fin de campagne.</p></div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="sec-head"><span class="sec-num"></span><h2>Nos offres</h2><span class="sec-line"></span></div>
+    <div class="rates">
+      <div class="rate"><div><h3>Lancement</h3><p>Une sortie : un film, un album ou un jeu. Plus le budget de diffusion.</p></div><div class="rate-p"><small>Pilotage</small>dès 1 500 €</div></div>
+      <div class="rate"><div><h3>Mensuel</h3><p>Pour les streamers, podcasts et créateurs qui publient chaque semaine. Plus le budget de diffusion.</p></div><div class="rate-p"><small>Pilotage</small>dès 2 000 € / mois</div></div>
+    </div>
+    <p class="rates-note">Le budget de diffusion paie les clippers à la vue vérifiée. Le prix de la vue est fixé avec vous au lancement.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num"></span><h2>Questions fréquentes</h2><span class="sec-line"></span></div>
+    <div class="faq">
+      <div class="qa"><h3>Combien de vues pour mon budget ?</h3><p>Le prix de la vue est fixé avec vous au lancement. Il tourne souvent autour de 1 $ pour 1 000 vues vérifiées.</p></div>
+      <div class="qa"><h3>Et si les clips ne font pas de vues ?</h3><p>Votre budget ne paie que des vues vérifiées.</p></div>
+      <div class="qa"><h3>Mes contenus sont-ils protégés ?</h3><p>Les clippers publient uniquement les contenus autorisés dans le brief, avec la mention «&nbsp;Publicité&nbsp;».</p></div>
+      <div class="qa"><h3>Quand la campagne démarre-t-elle ?</h3><p>48 heures après réception de vos contenus et de votre accord.</p></div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="end">
+      <div><h2>Parlons de votre prochaine sortie.</h2><p>Thibault · Midnight Studio</p></div>
+      <a class="btn btn-main" href="./#contact"><span>Me contacter</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="logo" href="./"><i class="moon"></i><span>MIDNIGHT <b>STUDIO</b></span></a>
+  <span class="foot-copy">© 2026 Midnight Studio · Clipping et montage vidéo</span>
+  <div class="foot-links"><a href="./">Montage</a><a href="./#contact">Contact</a><a href="mentions-legales.html">Mentions légales</a></div>
+</footer>
+</body>
+</html>
