@@ -34,6 +34,11 @@ header{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:14px 24px;ali
 .moon{width:15px;height:15px;border-radius:50%;box-shadow:inset 5px -2px 0 0 var(--amber);transform:rotate(-18deg);flex:none}
 .back{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text);text-decoration:none;transition:color .2s}
 .back:hover{color:var(--amber)}
+.head-r{display:flex;align-items:center;gap:18px}
+.lang{display:inline-flex;font-family:var(--mono);font-size:11px;letter-spacing:.12em;font-weight:700;padding:0;border:1px solid rgba(var(--amber-rgb),.45);background:rgba(6,7,12,.6);color:var(--text);cursor:pointer;transition:border-color .2s}
+.lang:hover{border-color:var(--amber)}
+.lang span{padding:7px 10px;transition:background .2s,color .2s}
+.lang span.on{background:var(--amber);color:#14100a}
 
 /* hero */
 .hero{position:relative;overflow:hidden;padding:clamp(56px,9vw,112px) var(--gut) clamp(64px,9vw,104px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(36px,5vw,72px);align-items:center}
@@ -138,6 +143,7 @@ footer{padding:28px var(--gut) calc(28px + env(safe-area-inset-bottom,0px));disp
   .step+.step::before{left:0}
   .faq{grid-template-columns:minmax(0,1fr)}
 }
+@media(max-width:520px){.back-t{display:none}.back{font-size:15px;padding:6px}.head-r{gap:10px}}
 @media(max-width:520px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.tile:nth-child(n+9){display:none}.rate{grid-template-columns:minmax(0,1fr)}.rate-p{text-align:left}}
 @media(prefers-reduced-motion:reduce){.tile{animation:none;opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
@@ -145,79 +151,96 @@ footer{padding:28px var(--gut) calc(28px + env(safe-area-inset-bottom,0px));disp
 <body>
 <header>
   <a class="logo" href="./"><i class="moon"></i><span>MIDNIGHT <b>STUDIO</b></span></a>
-  <a class="back" href="./">← Retour au site</a>
+  <div class="head-r"><a class="back" href="./" aria-label="Retour au site">← <span class="back-t" data-en="Back to the site">Retour au site</span></a><button class="lang" id="langBtn" type="button" aria-label="Switch to English"><span data-l="fr">FR</span><span data-l="en">EN</span></button></div>
 </header>
 
 <main>
   <div class="hero">
     <div>
-      <div class="eyebrow"><i></i><span>Clipping · Divertissement francophone</span></div>
-      <h1><span class="l1">Votre sortie partout</span><span class="l2">sur TikTok, Reels et Shorts.</span></h1>
-      <p class="hero-sub">Des centaines de clippers francophones publient vos meilleurs moments. <strong>Votre budget ne paie que des vues vérifiées.</strong></p>
-      <a class="btn btn-main" href="./#contact"><span>Parlons de votre prochaine sortie</span></a>
+      <div class="eyebrow"><i></i><span data-en="Clipping · French-language entertainment">Clipping · Divertissement francophone</span></div>
+      <h1><span class="l1" data-en="Your release everywhere">Votre sortie partout</span><span class="l2" data-en="on TikTok, Reels and Shorts.">sur TikTok, Reels et Shorts.</span></h1>
+      <p class="hero-sub" data-en="Hundreds of French-speaking clippers post your best moments. <strong>Your budget only pays for verified views.</strong>">Des centaines de clippers francophones publient vos meilleurs moments. <strong>Votre budget ne paie que des vues vérifiées.</strong></p>
+      <a class="btn btn-main" href="./#contact"><span data-en="Let’s talk about your next release">Parlons de votre prochaine sortie</span></a>
     </div>
     <div class="fan" aria-hidden="true">
-      <div class="src"><b>Bande-annonce</b><i></i><em>02:14</em></div>
-      <div class="split">Montée en clips</div>
+      <div class="src"><b data-en="Trailer">Bande-annonce</b><i></i><em>02:14</em></div>
+      <div class="split" data-en="Cut into clips">Montée en clips</div>
       <div class="tiles">
         <div class="tile"><b>TikTok</b><span></span></div><div class="tile"><b>Reels</b><span></span></div><div class="tile"><b>Shorts</b><span></span></div>
         <div class="tile"><b>TikTok</b><span></span></div><div class="tile"><b>Reels</b><span></span></div><div class="tile"><b>Shorts</b><span></span></div>
         <div class="tile"><b>TikTok</b><span></span></div><div class="tile"><b>Reels</b><span></span></div><div class="tile"><b>Shorts</b><span></span></div>
         <div class="tile"><b>TikTok</b><span></span></div><div class="tile"><b>Reels</b><span></span></div><div class="tile"><b>Shorts</b><span></span></div>
       </div>
-      <div class="fan-lab"><span>Une vidéo</span><span>Des centaines de comptes</span></div>
+      <div class="fan-lab"><span data-en="One video">Une vidéo</span><span data-en="Hundreds of accounts">Des centaines de comptes</span></div>
     </div>
   </div>
 
   <section class="alt">
-    <div class="sec-head"><span class="sec-num"></span><h2>Comment ça marche</h2><span class="sec-line"></span></div>
+    <div class="sec-head"><span class="sec-num"></span><h2 data-en="How it works">Comment ça marche</h2><span class="sec-line"></span></div>
     <div class="steps">
-      <div class="step"><div class="step-n">01</div><p>Vous nous confiez vos contenus : bande-annonce, extraits, clip, live ou podcast.</p></div>
-      <div class="step"><div class="step-n">02</div><p>Nous montons les clips modèles et lançons la campagne auprès de clippers francophones.</p></div>
-      <div class="step"><div class="step-n">03</div><p>Les clips sont publiés sur des centaines de comptes. Nous contrôlons chaque clip, vous suivez les vues.</p></div>
+      <div class="step"><div class="step-n">01</div><p data-en="You send us your content: trailer, excerpts, music video, live stream or podcast.">Vous nous confiez vos contenus : bande-annonce, extraits, clip, live ou podcast.</p></div>
+      <div class="step"><div class="step-n">02</div><p data-en="We edit the template clips and launch the campaign with French-speaking clippers.">Nous montons les clips modèles et lançons la campagne auprès de clippers francophones.</p></div>
+      <div class="step"><div class="step-n">03</div><p data-en="The clips go out on hundreds of accounts. We review every clip; you follow the views.">Les clips sont publiés sur des centaines de comptes. Nous contrôlons chaque clip, vous suivez les vues.</p></div>
     </div>
   </section>
 
   <section>
-    <div class="sec-head"><span class="sec-num"></span><h2>Pourquoi Midnight Studio</h2><span class="sec-line"></span></div>
+    <div class="sec-head"><span class="sec-num"></span><h2 data-en="Why Midnight Studio">Pourquoi Midnight Studio</h2><span class="sec-line"></span></div>
     <div class="blocs">
-      <div class="bloc"><h3>Des clips montés, pas recopiés.</h3><p>Chaque clip a son accroche, ses sous-titres et son rythme. Les plateformes freinent les simples reposts ; nos clips sont faits pour durer.</p></div>
-      <div class="bloc b"><h3>Le divertissement francophone, rien d'autre.</h3><p>Cinéma, séries, musique, jeux vidéo, streaming.</p></div>
-      <div class="bloc"><h3>La transparence.</h3><p>Mention «&nbsp;Publicité&nbsp;» sur chaque clip, chasse aux fausses vues, rapport complet en fin de campagne.</p></div>
+      <div class="bloc"><h3 data-en="Edited clips, not reposts.">Des clips montés, pas recopiés.</h3><p data-en="Every clip has its own hook, subtitles and pacing. Platforms hold back plain reposts; our clips are built to last.">Chaque clip a son accroche, ses sous-titres et son rythme. Les plateformes freinent les simples reposts ; nos clips sont faits pour durer.</p></div>
+      <div class="bloc b"><h3 data-en="French-language entertainment, nothing else.">Le divertissement francophone, rien d'autre.</h3><p data-en="Film, TV series, music, video games, streaming.">Cinéma, séries, musique, jeux vidéo, streaming.</p></div>
+      <div class="bloc"><h3 data-en="Transparency.">La transparence.</h3><p data-en="A visible ad label (“Publicité”) on every clip, fake views weeded out, a full report at the end of the campaign.">Mention «&nbsp;Publicité&nbsp;» sur chaque clip, chasse aux fausses vues, rapport complet en fin de campagne.</p></div>
     </div>
   </section>
 
   <section class="alt">
-    <div class="sec-head"><span class="sec-num"></span><h2>Nos offres</h2><span class="sec-line"></span></div>
+    <div class="sec-head"><span class="sec-num"></span><h2 data-en="Our offers">Nos offres</h2><span class="sec-line"></span></div>
     <div class="rates">
-      <div class="rate"><div><h3>Lancement</h3><p>Une sortie : un film, un album ou un jeu. Plus le budget de diffusion.</p></div><div class="rate-p"><small>Pilotage</small>dès 1 500 €</div></div>
-      <div class="rate"><div><h3>Mensuel</h3><p>Pour les streamers, podcasts et créateurs qui publient chaque semaine. Plus le budget de diffusion.</p></div><div class="rate-p"><small>Pilotage</small>dès 2 000 € / mois</div></div>
+      <div class="rate"><div><h3 data-en="Launch">Lancement</h3><p data-en="One release: a film, an album or a game. Plus the distribution budget.">Une sortie : un film, un album ou un jeu. Plus le budget de diffusion.</p></div><div class="rate-p" data-en="<small>Management</small>from €1,500"><small>Pilotage</small>dès 1 500 €</div></div>
+      <div class="rate"><div><h3 data-en="Monthly">Mensuel</h3><p data-en="For streamers, podcasts and creators who post every week. Plus the distribution budget.">Pour les streamers, podcasts et créateurs qui publient chaque semaine. Plus le budget de diffusion.</p></div><div class="rate-p" data-en="<small>Management</small>from €2,000 / month"><small>Pilotage</small>dès 2 000 € / mois</div></div>
     </div>
-    <p class="rates-note">Le budget de diffusion paie les clippers à la vue vérifiée. Le prix de la vue est fixé avec vous au lancement.</p>
+    <p class="rates-note" data-en="The distribution budget pays clippers per verified view. The price per view is set with you at launch.">Le budget de diffusion paie les clippers à la vue vérifiée. Le prix de la vue est fixé avec vous au lancement.</p>
   </section>
 
   <section>
-    <div class="sec-head"><span class="sec-num"></span><h2>Questions fréquentes</h2><span class="sec-line"></span></div>
+    <div class="sec-head"><span class="sec-num"></span><h2 data-en="Frequently asked questions">Questions fréquentes</h2><span class="sec-line"></span></div>
     <div class="faq">
-      <div class="qa"><h3>Combien de vues pour mon budget ?</h3><p>Le prix de la vue est fixé avec vous au lancement. Il tourne souvent autour de 1 $ pour 1 000 vues vérifiées.</p></div>
-      <div class="qa"><h3>Et si les clips ne font pas de vues ?</h3><p>Votre budget ne paie que des vues vérifiées.</p></div>
-      <div class="qa"><h3>Mes contenus sont-ils protégés ?</h3><p>Les clippers publient uniquement les contenus autorisés dans le brief, avec la mention «&nbsp;Publicité&nbsp;».</p></div>
-      <div class="qa"><h3>Quand la campagne démarre-t-elle ?</h3><p>48 heures après réception de vos contenus et de votre accord.</p></div>
+      <div class="qa"><h3 data-en="How many views will my budget get?">Combien de vues pour mon budget ?</h3><p data-en="The price per view is set with you at launch. It is often around $1 per 1,000 verified views.">Le prix de la vue est fixé avec vous au lancement. Il tourne souvent autour de 1 $ pour 1 000 vues vérifiées.</p></div>
+      <div class="qa"><h3 data-en="What if the clips don’t get views?">Et si les clips ne font pas de vues ?</h3><p data-en="Your budget only pays for verified views.">Votre budget ne paie que des vues vérifiées.</p></div>
+      <div class="qa"><h3 data-en="Is my content protected?">Mes contenus sont-ils protégés ?</h3><p data-en="Clippers only post the content approved in the brief, with the ad label (“Publicité”).">Les clippers publient uniquement les contenus autorisés dans le brief, avec la mention «&nbsp;Publicité&nbsp;».</p></div>
+      <div class="qa"><h3 data-en="When does the campaign start?">Quand la campagne démarre-t-elle ?</h3><p data-en="48 hours after we receive your content and your approval.">48 heures après réception de vos contenus et de votre accord.</p></div>
     </div>
   </section>
 
   <section class="alt">
     <div class="end">
-      <div><h2>Parlons de votre prochaine sortie.</h2><p>Thibault · Midnight Studio</p></div>
-      <a class="btn btn-main" href="./#contact"><span>Me contacter</span></a>
+      <div><h2 data-en="Let’s talk about your next release.">Parlons de votre prochaine sortie.</h2><p>Thibault · Midnight Studio</p></div>
+      <a class="btn btn-main" href="./#contact"><span data-en="Get in touch">Me contacter</span></a>
     </div>
   </section>
 </main>
 
 <footer>
   <a class="logo" href="./"><i class="moon"></i><span>MIDNIGHT <b>STUDIO</b></span></a>
-  <span class="foot-copy">© 2026 Midnight Studio · Clipping et montage vidéo</span>
-  <div class="foot-links"><a href="./">Montage</a><a href="./#contact">Contact</a><a href="mentions-legales.html">Mentions légales</a></div>
+  <span class="foot-copy" data-en="© 2026 Midnight Studio · Clipping &amp; video editing">© 2026 Midnight Studio · Clipping et montage vidéo</span>
+  <div class="foot-links"><a href="./" data-en="Video editing">Montage</a><a href="./#contact">Contact</a><a href="mentions-legales.html" data-en="Legal notice">Mentions légales</a></div>
 </footer>
+<script>
+(function(){
+  var L='fr';
+  try{ var s=localStorage.getItem('ms-lang'); if(s==='fr'||s==='en') L=s; }catch(e){}
+  if(location.hash==='#en') L='en'; else if(location.hash==='#fr') L='fr';
+  var b=document.getElementById('langBtn');
+  function apply(){
+    document.documentElement.lang=L;
+    document.querySelectorAll('[data-en]').forEach(function(el){ if(el.dataset.fr===undefined) el.dataset.fr=el.innerHTML; el.innerHTML=L==='en'?el.dataset.en:el.dataset.fr; });
+    b.querySelectorAll('span').forEach(function(x){ x.classList.toggle('on',x.dataset.l===L); });
+    b.setAttribute('aria-label',L==='en'?'Passer en français':'Switch to English');
+    var bk=document.querySelector('.back'); if(bk) bk.setAttribute('aria-label',L==='en'?'Back to the site':'Retour au site');
+  }
+  b.addEventListener('click',function(){ L=L==='en'?'fr':'en'; try{ localStorage.setItem('ms-lang',L); }catch(e){} apply(); });
+  apply();
+})();
+</script>
 </body>
 </html>
