@@ -562,7 +562,7 @@ footer{padding:28px var(--gut) calc(28px + env(safe-area-inset-bottom,0px));disp
     <div class="about-text">
       <p class="reveal" data-en="I'm Thibault, freelance video editor and founder of Midnight Studio. My ground is <strong>long-form narrative</strong>: true stories, the strange, documentary.">Je suis Thibault, monteur vidéo freelance et fondateur de Midnight Studio. Mon terrain, c'est le <strong>format long narratif</strong> : les histoires vraies, l'étrange, le documentaire.</p>
       <p class="reveal d1" data-en="I work in DaVinci Resolve, from the first pass through the footage to the master. Editing, motion design, sound design, mix and color grade happen in the same project, by the same person.">Je travaille sur DaVinci Resolve, du premier dérush au master. Montage, motion design, sound design, mixage et étalonnage se font dans le même projet, par la même personne.</p>
-      <div class="now reveal d2"><span data-en="Currently editing for">En ce moment au montage pour</span><a href="https://www.youtube.com/watch?v=ad-oTUQZ92c" target="_blank" rel="noopener" data-en="Cam Make Up <small>· 448K subscribers</small>">Cam Make Up <small>· 448 k abonnés</small></a><a href="https://www.youtube.com/watch?v=8THhe0Kw7hw" target="_blank" rel="noopener" data-en="Kratos &amp; Jo <small>· 97.3K subscribers</small>">Kratos &amp; Jo <small>· 97,3 k abonnés</small></a><a href="https://www.youtube.com/watch?v=nV_lDKysRp0" target="_blank" rel="noopener" data-en="Asbel <small>· 22.7K subscribers</small>">Asbel <small>· 22,7 k abonnés</small></a></div>
+      <div class="now reveal d2"><span data-en="Currently editing for">En ce moment au montage pour</span><a href="https://www.youtube.com/watch?v=ad-oTUQZ92c" target="_blank" rel="noopener" data-en="Cam Make Up <small>· 448K subscribers</small>">Cam Make Up <small>· 448 k abonnés</small></a><a href="https://www.youtube.com/watch?v=8THhe0Kw7hw" target="_blank" rel="noopener" data-en="Kratos &amp; Jo <small>· 97.3K subscribers</small>">Kratos &amp; Jo <small>· 97,3 k abonnés</small></a><a href="https://www.youtube.com/watch?v=nV_lDKysRp0" target="_blank" rel="noopener" data-en="Asbel <small>· 23K subscribers</small>">Asbel <small>· 23 k abonnés</small></a></div>
       <div class="socials reveal d3">
         <a class="social" href="https://www.tiktok.com/@ozdromedits" target="_blank" rel="noopener">TikTok · @ozdromedits ↗</a>
       </div>
@@ -695,7 +695,7 @@ const TESTIMONIALS = [
     name:'Cam Make Up', role:{fr:'448 k abonnés · avis YouTube Jobs', en:'448K subscribers · YouTube Jobs review'},
     url:'https://www.youtube.com/watch?v=ad-oTUQZ92c', link:{fr:'Voir la vidéo ↗', en:'See the video ↗'} },
   { quote:{fr:"Travail sérieux, rapide et efficace. J’ai hâte de poursuivre les collaborations et je recommande fortement ses services !!", en:"Serious, fast and efficient work. I can't wait to keep working together and I highly recommend his services!!"},
-    name:'Asbel', role:{fr:'22,7 k abonnés · avis YouTube Jobs', en:'22.7K subscribers · YouTube Jobs review'},
+    name:'Asbel', role:{fr:'23 k abonnés · avis YouTube Jobs', en:'23K subscribers · YouTube Jobs review'},
     url:'https://www.youtube.com/watch?v=nV_lDKysRp0', link:{fr:'Voir la vidéo ↗', en:'See the video ↗'} }
 ];
 
@@ -709,6 +709,15 @@ const TESTIMONIALS = [
    Le jour de la sortie, remplace soon:true par id:'...' et dur:'mm:ss'.
    ═══════════════════════════════════════════════════════════════ */
 const VIDEOS = [
+  { id:'dQHLiUerk28', cat:'recits', start:0, client:'Asbel', dur:'2:06:49',
+    tag:{fr:'Enquête', en:'Investigation'},
+    title:'Ils VENDENT leurs ABONNÉS à des CASINOS EN LIGNE (Enquête)',
+    sub:{fr:'Asbel · Enquêtes & documentaires', en:'Asbel · Investigations & documentaries'},
+    stats:{fr:['23 000 abonnés','Sortie le 21 déc. 2026'], en:['23K subscribers','Released Dec 21, 2026']},
+    role:{fr:"Une enquête de plus de deux heures sur les créateurs qui poussent leurs abonnés vers les casinos en ligne, montée entièrement : dérush, recherche des extraits, floutage des sessions de jeu, animations explicatives avec une mascotte d'Asbel, sound design et étalonnage.",
+          en:"A two-hour-plus investigation into creators who push their followers toward online casinos, fully edited: selects, clip research, blurring of gambling sessions, explainer animations with an Asbel mascot, sound design and color grade."},
+    tasks:{fr:['Dérush','Recherche d’extraits','Floutage','Animations & mascotte','Sound design','Étalonnage'], en:['Selects','Clip research','Blurring','Animations & mascot','Sound design','Color grade']},
+    thumb:'https://i.ytimg.com/vi/dQHLiUerk28/maxresdefault.jpg' },
   { id:'8THhe0Kw7hw', cat:'recits', start:3120, client:'Kratos & Jo', dur:'1:17:08',
     tag:{fr:'Iceberg', en:'Iceberg'},
     title:"L'ICEBERG des PIRES THÉORIES du COMPLOT... (partie 2 | 100% expliqué)",
@@ -731,7 +740,7 @@ const VIDEOS = [
     tag:{fr:'Documentaire', en:'Documentary'},
     title:'La Face Cachée de la carrière de JUL (Documentaire)',
     sub:{fr:'Asbel · Documentaires rap', en:'Asbel · Rap documentaries'},
-    stats:{fr:['22 700 abonnés','+ de 38 000 vues'], en:['22.7K subscribers','38K+ views']},
+    stats:{fr:['23 000 abonnés','+ de 38 000 vues'], en:['23K subscribers','38K+ views']},
     role:{fr:"Un documentaire d'une heure sur la carrière de JUL, monté entièrement : recherche des B-rolls et archives, montage, habillage, sound design et étalonnage.",
           en:"A one-hour documentary on JUL's career, fully edited: B-roll and archive research, editing, graphics, sound design and color grade."},
     tasks:{fr:['Dérush','Recherche B-roll','Montage','Archives & extraits','Habillage','Sound design','Étalonnage'], en:['Selects','B-roll research','Editing','Archives & clips','Graphics','Sound design','Color grade']},
