@@ -126,6 +126,17 @@ h2{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(
 .qa h3{font-family:var(--display);font-stretch:112%;font-weight:700;font-size:17px;letter-spacing:-.01em;margin-bottom:6px}
 .qa p{font-size:15px;color:var(--text);line-height:1.7}
 
+.demo-intro{font-size:16px;line-height:1.7;color:var(--moon);max-width:60ch;margin:calc(-1 * clamp(14px,2vw,24px)) 0 clamp(28px,4vw,44px)}
+.demo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.demo figure{margin:0}
+.demo-src video{display:block;width:100%;aspect-ratio:2048/858;object-fit:cover;border:1px solid var(--line);background:#000}
+.demo-lab{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:10px}
+.demo-lab b{color:var(--amber);font-weight:500}
+.demo-clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.phone video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#000}
+.phone:nth-child(2) .demo-lab b{color:var(--blue)}
+.demo-credit{margin-top:clamp(24px,3vw,36px);font-size:12.5px;line-height:1.6;color:var(--dim);max-width:84ch}
+.demo-credit a{color:var(--text)}
 .end{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between}
 .end h2{max-width:16ch}
 .end p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:14px}
@@ -142,7 +153,9 @@ footer{padding:28px var(--gut) calc(28px + env(safe-area-inset-bottom,0px));disp
   .step+.step{padding-left:0;border-left:none}
   .step+.step::before{left:0}
   .faq{grid-template-columns:minmax(0,1fr)}
+  .demo{grid-template-columns:minmax(0,1fr)}
 }
+@media(max-width:600px){.demo-clips{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:70%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.phone{scroll-snap-align:start}}
 @media(max-width:520px){.back-t{display:none}.back{font-size:15px;padding:6px}.head-r{gap:10px}}
 @media(max-width:520px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.tile:nth-child(n+9){display:none}.rate{grid-template-columns:minmax(0,1fr)}.rate-p{text-align:left}}
 @media(prefers-reduced-motion:reduce){.tile{animation:none;opacity:1;transform:none}html{scroll-behavior:auto}}
@@ -185,6 +198,20 @@ footer{padding:28px var(--gut) calc(28px + env(safe-area-inset-bottom,0px));disp
   </section>
 
   <section>
+    <div class="sec-head"><span class="sec-num"></span><h2 data-en="Example">Exemple</h2><span class="sec-line"></span></div>
+    <p class="demo-intro" data-en="One film, three clip formats: a story recap, an iconic scene and a beat-synced edit. Each clip has its own language, hook and cut.">Un même film, trois formats de clip : un récit, une scène culte et un edit sur le rythme. Chaque clip a sa langue, son accroche et son montage.</p>
+    <div class="demo">
+      <figure class="demo-src"><video src="videos/clipping/demo-film.mp4" poster="videos/clipping/demo-film.jpg" muted loop autoplay playsinline preload="metadata"></video><figcaption class="demo-lab" data-en="<b>The film</b> · 16:9"><b>Le film</b> · 16:9</figcaption></figure>
+      <div class="demo-clips">
+        <figure class="phone"><video src="videos/clipping/demo-recit-fr.mp4" poster="videos/clipping/demo-recit-fr.jpg" controls playsinline preload="none"></video><figcaption class="demo-lab" data-en="<b>Story</b> · French"><b>Récit</b> · Français</figcaption></figure>
+        <figure class="phone"><video src="videos/clipping/demo-scene-en.mp4" poster="videos/clipping/demo-scene-en.jpg" controls playsinline preload="none"></video><figcaption class="demo-lab" data-en="<b>Iconic scene</b> · English"><b>Scène culte</b> · English</figcaption></figure>
+        <figure class="phone"><video src="videos/clipping/demo-edit-es.mp4" poster="videos/clipping/demo-edit-es.jpg" controls playsinline preload="none"></video><figcaption class="demo-lab" data-en="<b>Edit</b> · Spanish"><b>Edit</b> · Español</figcaption></figure>
+      </div>
+    </div>
+    <p class="demo-credit" data-en="Demo made from <em>Sprite Fright</em> (2021), a Blender Studio short film licensed under <a href=&quot;https://creativecommons.org/licenses/by/4.0/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>CC BY 4.0</a> · (CC) Blender Foundation | <a href=&quot;https://studio.blender.org/films/sprite-fright/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>studio.blender.org</a>. Footage reframed, edited and subtitled for this demo. Music: “Hall of the Mountain King” and “Cephalopod” by Kevin MacLeod (<a href=&quot;https://incompetech.com&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>incompetech.com</a>), licensed under CC BY 4.0. Demonstration clips, not affiliated with Blender Studio or Kevin MacLeod, never run in a campaign.">Démo réalisée à partir de <em>Sprite Fright</em> (2021), court métrage de Blender Studio sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a> · (CC) Blender Foundation | <a href="https://studio.blender.org/films/sprite-fright/" target="_blank" rel="noopener">studio.blender.org</a>. Images recadrées, montées et sous-titrées pour cette démo. Musiques : « Hall of the Mountain King » et « Cephalopod », Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), licence CC BY 4.0. Clips de démonstration, sans lien avec Blender Studio ni Kevin MacLeod, jamais diffusés en campagne.</p>
+  </section>
+
+  <section class="alt">
     <div class="sec-head"><span class="sec-num"></span><h2 data-en="Why Midnight Studio">Pourquoi Midnight Studio</h2><span class="sec-line"></span></div>
     <div class="blocs">
       <div class="bloc"><h3 data-en="Edited clips, not reposts.">Des clips montés, pas recopiés.</h3><p data-en="Every clip has its own hook, subtitles and pacing. Platforms hold back plain reposts; our clips are built to last.">Chaque clip a son accroche, ses sous-titres et son rythme. Les plateformes freinent les simples reposts ; nos clips sont faits pour durer.</p></div>
@@ -193,7 +220,7 @@ footer{padding:28px var(--gut) calc(28px + env(safe-area-inset-bottom,0px));disp
     </div>
   </section>
 
-  <section class="alt">
+  <section>
     <div class="sec-head"><span class="sec-num"></span><h2 data-en="Our offers">Nos offres</h2><span class="sec-line"></span></div>
     <div class="rates">
       <div class="rate"><div><h3 data-en="Launch">Lancement</h3><p data-en="One release: a film, an album or a game. Plus the distribution budget.">Une sortie : un film, un album ou un jeu. Plus le budget de diffusion.</p></div><div class="rate-p" data-en="<small>Management</small>from €1,500"><small>Pilotage</small>dès 1 500 €</div></div>
@@ -202,7 +229,7 @@ footer{padding:28px var(--gut) calc(28px + env(safe-area-inset-bottom,0px));disp
     <p class="rates-note" data-en="The distribution budget pays clippers per verified view. The price per view is set with you at launch.">Le budget de diffusion paie les clippers à la vue vérifiée. Le prix de la vue est fixé avec vous au lancement.</p>
   </section>
 
-  <section>
+  <section class="alt">
     <div class="sec-head"><span class="sec-num"></span><h2 data-en="Frequently asked questions">Questions fréquentes</h2><span class="sec-line"></span></div>
     <div class="faq">
       <div class="qa"><h3 data-en="How many views will my budget get?">Combien de vues pour mon budget ?</h3><p data-en="The price per view is set with you at launch. It is often around $1 per 1,000 verified views.">Le prix de la vue est fixé avec vous au lancement. Il tourne souvent autour de 1 $ pour 1 000 vues vérifiées.</p></div>
@@ -212,7 +239,7 @@ footer{padding:28px var(--gut) calc(28px + env(safe-area-inset-bottom,0px));disp
     </div>
   </section>
 
-  <section class="alt">
+  <section>
     <div class="end">
       <div><h2 data-en="Let’s talk about your next release.">Parlons de votre prochaine sortie.</h2><p>Thibault · Midnight Studio</p></div>
       <a class="btn btn-main" href="./#contact"><span data-en="Get in touch">Me contacter</span></a>
@@ -241,6 +268,7 @@ footer{padding:28px var(--gut) calc(28px + env(safe-area-inset-bottom,0px));disp
   b.addEventListener('click',function(){ L=L==='en'?'fr':'en'; try{ localStorage.setItem('ms-lang',L); }catch(e){} apply(); });
   apply();
 })();
+document.querySelectorAll('.phone video').forEach(function(v){ v.addEventListener('play',function(){ document.querySelectorAll('.phone video').forEach(function(o){ if(o!==v) o.pause(); }); }); });
 </script>
 </body>
 </html>
