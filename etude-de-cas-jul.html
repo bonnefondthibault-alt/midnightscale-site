@@ -67,6 +67,11 @@ cite{display:block;margin-top:12px;font-style:normal;font-family:var(--mono);fon
 .lang{background:none;border:1px solid var(--line);color:var(--text);font-family:var(--mono);font-size:11px;letter-spacing:.12em;padding:6px 10px;cursor:pointer}
 .lang:hover{color:var(--amber);border-color:var(--amber)}
 .hd-r{display:flex;gap:18px;align-items:center}
+.shot{margin-top:22px}
+.shot a{display:block;border:1px solid var(--line);overflow:hidden}
+.shot img{display:block;width:100%;height:auto;transition:transform .4s}
+.shot a:hover img{transform:scale(1.015)}
+.shot figcaption{margin-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--dim);line-height:1.6}
 @media(max-width:620px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
@@ -108,11 +113,19 @@ cite{display:block;margin-top:12px;font-style:normal;font-family:var(--mono);fon
   <section>
     <h2 data-en="What I did">Ce que j'ai fait</h2>
     <ul>
-      <li data-en="<strong>Selects:</strong> the full voice track cleaned up by hand, repetitions and cut-off sentences removed, while keeping the jokes and the pauses that give Asbel his tone."><strong>Dérush :</strong> toute la voix reprise à la main, répétitions et phrases coupées retirées, en gardant les blagues et les silences qui font le ton d'Asbel.</li>
+      <li data-en="<strong>Selects:</strong> the full voice track cleaned up by hand in 820 cuts: repetitions and cut-off sentences removed, while keeping the jokes and the pauses that give Asbel his tone."><strong>Dérush :</strong> toute la voix reprise à la main, en 820 coupes : répétitions et phrases coupées retirées, en gardant les blagues et les silences qui font le ton d'Asbel.</li>
       <li data-en="<strong>Archive research:</strong> photos, music video excerpts, press articles and TV footage, period by period."><strong>Recherche d'archives :</strong> photos, extraits de clips, articles de presse et images TV, époque par époque.</li>
       <li data-en="<strong>Graphics:</strong> cards on the grey background, an animated waveform synced to the sound under each excerpt, dates and figures on screen only when they matter."><strong>Habillage :</strong> cartes sur le fond gris, forme d'onde animée calée sur le son sous chaque extrait, dates et chiffres à l'écran seulement quand ils comptent.</li>
       <li data-en="<strong>Sound and image:</strong> beats placed where Asbel wanted them, sound design, mix and color grade."><strong>Son et image :</strong> instrus posées là où Asbel les voulait, sound design, mixage et étalonnage.</li>
     </ul>
+    <figure class="shot">
+      <a href="images/jul-timeline.jpg" target="_blank" rel="noopener"><img src="images/jul-timeline.jpg" alt="Timeline DaVinci Resolve complète du documentaire sur JUL" loading="lazy" width="1800" height="1129"></a>
+      <figcaption data-en="The full timeline in DaVinci Resolve: 7 video tracks and 6 audio tracks over 1 h 09.">La timeline complète dans DaVinci Resolve : 7 pistes vidéo et 6 pistes audio sur 1 h 09.</figcaption>
+    </figure>
+    <figure class="shot">
+      <a href="images/jul-timeline-zoom.jpg" target="_blank" rel="noopener"><img src="images/jul-timeline-zoom.jpg" alt="Zoom sur un passage : carte titre « 30 albums en 10 ans »" loading="lazy" width="1800" height="1129"></a>
+      <figcaption data-en="Close-up on a passage: the “30 albums in 10 years” title card, the excerpts and their waveforms, the voice cut into 820 clips.">Zoom sur un passage : la carte « 30 albums en 10 ans », les extraits et leurs formes d'onde, la voix découpée en 820 plans.</figcaption>
+    </figure>
   </section>
 
   <section>
