@@ -19,6 +19,8 @@
 <meta name="twitter:image" content="https://midnightscale.com/og-image.png">
 <link rel="icon" type="image/png" href="Logo-MS.png">
 <title>Midnight Studio | Montage vidéo long format pour YouTube</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Midnight Studio","url":"https://midnightscale.com/","image":"https://midnightscale.com/og-image.png","logo":"https://midnightscale.com/Logo-MS.png","description":"Montage vidéo long format pour YouTube : documentaires, récits, face cam et voix off, du dérush à l'étalonnage.","email":"thibaultbonnefond@midnightscale.com","founder":{"@type":"Person","name":"Thibault Bonnefond","jobTitle":"Monteur vidéo freelance"},"areaServed":["FR","BE","CH","CA"],"knowsLanguage":["fr","en"],"priceRange":"€€","sameAs":["https://www.tiktok.com/@ozdromedits"]}</script>
+<script defer src="/_vercel/insights/script.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&family=Onest:wght@300..700&display=swap">
@@ -249,6 +251,17 @@ h2{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(
 .case-n b{display:block;font-family:var(--display);font-stretch:112%;font-weight:800;font-size:clamp(22px,2.6vw,32px);letter-spacing:-.02em;color:var(--moon)}
 .case-n span{display:block;margin-top:4px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 @media(max-width:860px){.case{grid-template-columns:minmax(0,1fr)}}
+.trust{padding:clamp(26px,4vw,40px) var(--gut);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.trust-t{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:18px}
+.trust-l{display:flex;flex-wrap:wrap;gap:14px clamp(22px,3.4vw,48px);align-items:center}
+.trust-c{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--moon);opacity:.88;transition:opacity .2s,transform .2s}
+@media(max-width:560px){.trust-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}}
+.trust-c:hover{opacity:1;transform:translateY(-2px)}
+.trust-c img,.trust-c i{width:44px;height:44px;border-radius:50%;flex:none;border:1px solid var(--line);object-fit:cover}
+.trust-c i{display:grid;place-items:center;font-style:normal;font-family:var(--display);font-weight:800;color:var(--amber);background:var(--panel)}
+.trust-c span{display:flex;flex-direction:column;line-height:1.25}
+.trust-c b{font-family:var(--display);font-stretch:105%;font-weight:700;font-size:15px}
+.trust-c small{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
 .sub-head{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-bottom:20px}
 .sub-t{font-family:var(--display);font-stretch:112%;font-weight:700;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em}
 .sub-d{font-size:15px;color:var(--text)}
@@ -466,7 +479,7 @@ footer{padding:28px var(--gut) calc(28px + env(safe-area-inset-bottom,0px));disp
       <div class="eyebrow fx"><i></i><span data-en="Video editor · Long-form YouTube">Monteur vidéo · Formats longs YouTube</span></div>
       <h1><span class="l1 fx" data-en="From footage">Du rush</span><span class="l2 fx" data-en="to story.">au récit.</span></h1>
       <p class="hero-line fx" data-en="The <em>right</em> edit, not just a pretty one.">Faire le <em>bon</em> montage, pas juste un beau montage.</p>
-      <p class="hero-sub fx" data-en="<strong>Thibault</strong>, freelance video editor. I edit long-form narrative videos for YouTube, with or without face cam: stories, documentaries, voice-over with B-roll, photos or animation. Videos that hold from the hook to the last second. You send what you have, I take care of the rest."><strong>Thibault</strong>, monteur vidéo freelance. Je monte des formats longs narratifs pour YouTube, avec ou sans face cam : histoires, documentaires, voix off avec B-roll, photos ou animation. Des vidéos qui tiennent du hook à la dernière seconde. Tu m'envoies ce que tu as, je m'occupe du reste.</p>
+      <p class="hero-sub fx" data-en="<strong>Thibault</strong>, freelance video editor. I edit long-form narrative videos for YouTube, with or without face cam: stories, documentaries, voice-over with B-roll, photos, animation or Blender 3D scenes. Videos that hold from the hook to the last second. You send what you have, I take care of the rest."><strong>Thibault</strong>, monteur vidéo freelance. Je monte des formats longs narratifs pour YouTube, avec ou sans face cam : histoires, documentaires, voix off avec B-roll, photos, animation ou scènes 3D Blender. Des vidéos qui tiennent du hook à la dernière seconde. Tu m'envoies ce que tu as, je m'occupe du reste.</p>
       <p class="hero-proof fx"><b data-en="1M+">+ d'1 million</b><span data-en="cumulative views edited · for channels up to 449K subscribers">de vues cumulées · pour des chaînes jusqu'à 449 k abonnés</span></p>
       <div class="pills fx">
         <span class="pill a" data-en="Selects">Dérush</span>
@@ -475,6 +488,7 @@ footer{padding:28px var(--gut) calc(28px + env(safe-area-inset-bottom,0px));disp
         <span class="pill b">Motion design</span>
         <span class="pill b">Sound design</span>
         <span class="pill b" data-en="Color grading">Étalonnage</span>
+        <span class="pill b">Blender 3D</span>
       </div>
       <div class="cta fx">
         <a class="btn btn-main" href="#realisations"><span data-en="See the work →">Voir les réalisations →</span></a>
@@ -494,6 +508,11 @@ footer{padding:28px var(--gut) calc(28px + env(safe-area-inset-bottom,0px));disp
     </div>
   </div>
 </header>
+
+<div class="trust reveal" aria-label="Chaînes clientes">
+  <span class="trust-t" data-en="They trusted me">Ils m'ont fait confiance</span>
+  <div class="trust-l"><a class="trust-c" href="https://www.youtube.com/@cammakeup." target="_blank" rel="noopener"><img src="https://yt3.ggpht.com/cz5OAVwvMJa7Sxp2x9iYVcCNspuQzqhKOxSwo6euscsXG0QBZk5cH4MLivdaSwpI0WuInTwRrw=s88-c-k-c0x00ffffff-no-rj" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('i'),{textContent:'C'}))"><span><b>Cam Make Up</b><small data-en="449K subscribers">449 k abonnés</small></span></a><a class="trust-c" href="https://www.youtube.com/@AntoinePeytavinCoaching" target="_blank" rel="noopener"><img src="https://yt3.ggpht.com/ytc/AIdro_m9DyVR5tYIoOFsjrG6V8CIjiQL9GsQmlUeDlEErwiuzJ8=s88-c-k-c0x00ffffff-no-rj" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('i'),{textContent:'A'}))"><span><b>Antoine Peytavin</b><small data-en="314K subscribers">314 k abonnés</small></span></a><a class="trust-c" href="https://www.youtube.com/@KratosJo" target="_blank" rel="noopener"><img src="https://yt3.ggpht.com/oXu9m4GvXkDF12FPu1vZ-mQ_2sM6xIxG1oUG52amEKwCi90W_EeVp8Ga4dhi1ErsWwbCcnHk=s88-c-k-c0x00ffffff-no-rj" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('i'),{textContent:'K'}))"><span><b>Kratos &amp; Jo</b><small data-en="99.3K subscribers">99,3 k abonnés</small></span></a><a class="trust-c" href="https://www.youtube.com/@maxdionnee" target="_blank" rel="noopener"><img src="https://yt3.ggpht.com/yexMWJhS8Xpxb-V3I-d7BefsPrOoCx9AL6ITPlG0gEVqVE40EaCH9vSoJBd9xv000H1XJglfLrA=s88-c-k-c0x00ffffff-no-rj" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('i'),{textContent:'M'}))"><span><b>Max Dionne</b><small data-en="49K subscribers">49 k abonnés</small></span></a><a class="trust-c" href="https://www.youtube.com/@Asbel_" target="_blank" rel="noopener"><img src="https://yt3.ggpht.com/Tbor_1ARKagDMqA73p_CAPshmNIyd_ZVUhpLmv50wmBXdBMDQqF-iAHNoZxzAMGuzNdrPmqB8WI=s88-c-k-c0x00ffffff-no-rj" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('i'),{textContent:'A'}))"><span><b>Asbel</b><small data-en="23.1K subscribers">23,1 k abonnés</small></span></a></div>
+</div>
 
 <div class="sep"></div>
 
@@ -674,7 +693,7 @@ footer{padding:28px var(--gut) calc(28px + env(safe-area-inset-bottom,0px));disp
 <footer>
   <a class="logo" href="#hero"><i class="moon"></i><span>MIDNIGHT <b>STUDIO</b></span></a>
   <span class="foot-copy" data-en="© 2026 Midnight Studio · Long-form video editing">© 2026 Midnight Studio · Montage vidéo long format</span>
-  <div class="foot-links"><a href="#realisations" data-en="Work">Réalisations</a><a href="#methode" data-en="Process">Méthode</a><a href="#tarifs" data-en="Rates">Tarifs</a><a href="#apropos" data-en="About">À propos</a><a href="clipping.html">Clipping</a><a href="#contact">Contact</a><a href="mentions-legales.html" data-en="Legal notice">Mentions légales</a></div>
+  <div class="foot-links"><a href="#realisations" data-en="Work">Réalisations</a><a href="#methode" data-en="Process">Méthode</a><a href="#tarifs" data-en="Rates">Tarifs</a><a href="#apropos" data-en="About">À propos</a><a href="etude-de-cas-jul.html" data-en="Case study">Étude de cas</a><a href="clipping.html">Clipping</a><a href="#contact">Contact</a><a href="mentions-legales.html" data-en="Legal notice">Mentions légales</a></div>
 </footer>
 
 <div class="modal-wrap" id="modal" aria-hidden="true">
