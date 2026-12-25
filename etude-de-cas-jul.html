@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Étude de cas : le montage du documentaire de 1 h 09 d’Asbel sur la carrière de JUL, de la voix brute aux 150 000 vues.">
+<meta name="theme-color" content="#06070c">
+<title>Étude de cas : Asbel × JUL | Midnight Studio</title>
+<link rel="icon" type="image/png" href="Logo-MS.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&family=Onest:wght@300..700&display=swap">
+<style>
+:root{
+  --night:#06070c; --line:#222536; --moon:#efebe2; --text:#bab7c4; --dim:#7d7c8f; --amber:#f5a742;
+  --display:'Archivo','Arial Black','Helvetica Neue',Arial,sans-serif;
+  --body:'Onest','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --mono:'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace;
+  --gut:clamp(20px,5vw,64px);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--night);color:var(--moon);font-family:var(--body);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+header{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;padding:calc(22px + env(safe-area-inset-top,0px)) var(--gut) 18px;border-bottom:1px solid var(--line)}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-stretch:125%;font-weight:800;font-size:14px;letter-spacing:.06em;text-decoration:none;white-space:nowrap}
+.logo b{font-weight:800;color:var(--amber)}
+.moon{width:15px;height:15px;border-radius:50%;box-shadow:inset 5px -2px 0 0 var(--amber);transform:rotate(-18deg);flex:none}
+.back{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text);text-decoration:none;transition:color .2s}
+.back:hover{color:var(--amber)}
+main{max-width:760px;padding:clamp(48px,8vw,88px) var(--gut) clamp(64px,9vw,104px)}
+h1{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(32px,6vw,60px);line-height:1;letter-spacing:-.03em;margin-bottom:clamp(36px,6vw,56px)}
+section{padding:26px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--amber);margin-bottom:14px}
+p,li{color:var(--text);max-width:65ch;overflow-wrap:anywhere}
+p+p,p+ul,ul+p{margin-top:12px}
+ul{list-style:none;display:grid;gap:10px}
+li{padding-left:18px;position:relative}
+li::before{content:'';position:absolute;left:0;top:.72em;width:8px;height:1px;background:var(--amber)}
+strong{color:var(--moon);font-weight:600}
+dl{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:8px 22px;margin-top:14px}
+dt{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding-top:4px}
+dd{color:var(--moon);overflow-wrap:anywhere}
+.maj{margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--dim)}
+@media(max-width:520px){dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:10px}}
+
+main{max-width:880px}
+.k{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);font-weight:700}
+h1{margin:14px 0 18px}
+.lead{font-size:clamp(16px,1.6vw,18px);color:var(--text);max-width:62ch;margin-bottom:clamp(28px,5vw,44px)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:clamp(36px,6vw,56px)}
+.nums div{background:var(--night);padding:20px 16px}
+.nums b{display:block;font-family:var(--display);font-stretch:112%;font-weight:800;font-size:clamp(24px,3vw,36px);letter-spacing:-.02em;color:var(--moon)}
+.nums span{display:block;margin-top:4px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.vid{position:relative;display:block;aspect-ratio:16/9;margin-bottom:clamp(36px,6vw,56px);border:1px solid var(--line);overflow:hidden;background:#000}
+.vid img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85;transition:opacity .25s,transform .4s}
+.vid:hover img{opacity:1;transform:scale(1.02)}
+.vid i{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:var(--amber);box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.vid i::after{content:'';position:absolute;left:29px;top:23px;border-left:22px solid #14100a;border-top:14px solid transparent;border-bottom:14px solid transparent}
+blockquote{font-family:var(--display);font-stretch:105%;font-size:clamp(19px,2vw,24px);line-height:1.4;color:var(--moon);max-width:60ch}
+cite{display:block;margin-top:12px;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(36px,6vw,56px)}
+.btn{display:inline-flex;align-items:center;padding:15px 28px;font-family:var(--mono);font-weight:700;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--line);transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--amber)}
+.btn-main{background:var(--amber);color:#14100a;border-color:var(--amber)}
+.lang{background:none;border:1px solid var(--line);color:var(--text);font-family:var(--mono);font-size:11px;letter-spacing:.12em;padding:6px 10px;cursor:pointer}
+.lang:hover{color:var(--amber);border-color:var(--amber)}
+.hd-r{display:flex;gap:18px;align-items:center}
+@media(max-width:620px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="./" id="home"><i class="moon"></i><span>MIDNIGHT <b>STUDIO</b></span></a>
+  <div class="hd-r"><button class="lang" type="button" id="lang">EN</button><a class="back" href="./" id="back" data-en="← Back to the site">← Retour au site</a></div>
+</header>
+<main>
+  <span class="k" data-en="Case study">Étude de cas</span>
+  <h1 data-en="Asbel × JUL">Asbel × JUL</h1>
+  <p class="lead" data-en="How an hour-long rap documentary, filmed face cam on a plain grey background, was watched by more than 6 times the channel's audience.">Comment un documentaire rap d'une heure, tourné face caméra sur un simple fond gris, a été vu par plus de 6 fois l'audience de la chaîne.</p>
+
+  <div class="nums">
+    <div><b>1 h 09</b><span data-en="edited in full">montée entièrement</span></div>
+    <div><b data-en="150K+">+150 k</b><span data-en="views">vues</span></div>
+    <div><b>×6</b><span data-en="the subscriber count">le nombre d'abonnés</span></div>
+    <div><b data-en="23.1K">23,1 k</b><span data-en="subscribers">abonnés</span></div>
+  </div>
+
+  <a class="vid" href="https://www.youtube.com/watch?v=nV_lDKysRp0&amp;t=186s" target="_blank" rel="noopener" aria-label="Regarder la vidéo sur YouTube"><img src="https://i.ytimg.com/vi/nV_lDKysRp0/maxresdefault.jpg" alt="Miniature : La Face Cachée de la carrière de JUL (Documentaire)" loading="lazy"><i></i></a>
+
+  <section>
+    <h2 data-en="The starting point">Le point de départ</h2>
+    <p data-en="<strong>Asbel</strong> runs a YouTube channel of rap documentaries and investigations, filmed face cam. For this video on JUL's career, he sent me nearly an hour of voice recorded in front of the camera on a grey background, his script with the beats to place, and a folder of images.">
+      <strong>Asbel</strong> tient une chaîne YouTube de documentaires et d'enquêtes sur le rap, tournés face caméra. Pour cette vidéo sur la carrière de JUL, il m'a envoyé près d'une heure de voix enregistrée devant la caméra sur fond gris, son script avec les instrus à placer, et un dossier d'images.</p>
+  </section>
+
+  <section>
+    <h2 data-en="The challenge">Le défi</h2>
+    <p data-en="Hold the viewer for more than an hour on a single face cam shot. The channel's format has strict rules:">Tenir le spectateur plus d'une heure avec un seul plan face caméra. Le format de la chaîne a des règles précises :</p>
+    <ul>
+      <li data-en="never more than 7 seconds of face cam in a row;">jamais plus de 7 secondes de face cam d'affilée ;</li>
+      <li data-en="every illustration true to the period being told, from the early days to today;">chaque illustration fidèle à l'époque racontée, des débuts à aujourd'hui ;</li>
+      <li data-en="music video excerpts and beats placed exactly where the story needs them.">des extraits de clips et des instrus posés exactement là où le récit en a besoin.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 data-en="What I did">Ce que j'ai fait</h2>
+    <ul>
+      <li data-en="<strong>Selects:</strong> the full voice track cleaned up by hand, repetitions and cut-off sentences removed, while keeping the jokes and the pauses that give Asbel his tone."><strong>Dérush :</strong> toute la voix reprise à la main, répétitions et phrases coupées retirées, en gardant les blagues et les silences qui font le ton d'Asbel.</li>
+      <li data-en="<strong>Archive research:</strong> photos, music video excerpts, press articles and TV footage, period by period."><strong>Recherche d'archives :</strong> photos, extraits de clips, articles de presse et images TV, époque par époque.</li>
+      <li data-en="<strong>Graphics:</strong> cards on the grey background, an animated waveform synced to the sound under each excerpt, dates and figures on screen only when they matter."><strong>Habillage :</strong> cartes sur le fond gris, forme d'onde animée calée sur le son sous chaque extrait, dates et chiffres à l'écran seulement quand ils comptent.</li>
+      <li data-en="<strong>Sound and image:</strong> beats placed where Asbel wanted them, sound design, mix and color grade."><strong>Son et image :</strong> instrus posées là où Asbel les voulait, sound design, mixage et étalonnage.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 data-en="The result">Le résultat</h2>
+    <ul>
+      <li data-en="<strong>Over 150,000 views</strong>, more than 6 times the channel's 23,100 subscribers (checked on December 25, 2026)."><strong>Plus de 150 000 vues</strong>, soit plus de 6 fois les 23 100 abonnés de la chaîne (relevé le 25 décembre 2026).</li>
+      <li data-en="<strong>Asbel trusted me with his next video</strong>: a two-hour-plus investigation into online casinos, past 40,000 views in its first four days."><strong>Asbel m'a confié sa vidéo suivante</strong> : une enquête de plus de deux heures sur les casinos en ligne, passée au-dessus des 40 000 vues en quatre jours.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 data-en="What Asbel says">Ce qu'en dit Asbel</h2>
+    <blockquote>« Travail sérieux, rapide et efficace. J’ai hâte de poursuivre les collaborations et je recommande fortement ses services !! »</blockquote>
+    <cite data-en="Asbel · 23.1K subscribers · YouTube Jobs review">Asbel · 23,1 k abonnés · avis YouTube Jobs</cite>
+  </section>
+
+  <div class="cta">
+    <a class="btn btn-main" href="./#contact" id="ctaContact" data-en="Let's talk about your channel →">Parlons de ta chaîne →</a>
+    <a class="btn" href="https://www.youtube.com/watch?v=nV_lDKysRp0&amp;t=186s" target="_blank" rel="noopener" data-en="Watch the video ↗">Voir la vidéo ↗</a>
+  </div>
+</main>
+<script>
+(function(){
+  var en = location.hash === '#en';
+  function apply(){
+    document.documentElement.lang = en ? 'en' : 'fr';
+    document.querySelectorAll('[data-en]').forEach(function(el){ if(el.dataset.fr===undefined) el.dataset.fr=el.innerHTML; el.innerHTML = en ? el.dataset.en : el.dataset.fr; });
+    document.getElementById('lang').textContent = en ? 'FR' : 'EN';
+    var s = en ? '#en' : '';
+    document.getElementById('home').href = './' + s;
+    document.getElementById('back').href = './' + s;
+    document.getElementById('ctaContact').href = en ? './#en' : './#contact';
+    document.title = en ? 'Case study: Asbel × JUL | Midnight Studio' : 'Étude de cas : Asbel × JUL | Midnight Studio';
+  }
+  document.getElementById('lang').addEventListener('click', function(){ en = !en; history.replaceState(null,'',en?'#en':location.pathname); apply(); });
+  apply();
+})();
+</script>
+</body>
+</html>

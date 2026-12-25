@@ -238,6 +238,17 @@ h2{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(
 @media(max-width:760px){.d3-grid{grid-template-columns:minmax(0,1fr)}}
 /* avant / après */
 .ba-wrap{margin-top:clamp(48px,6vw,76px);max-width:1040px}
+.hero-proof{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:-6px 0 clamp(22px,3.2svh,32px);font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text);animation-delay:.64s}
+.hero-proof b{font-family:var(--display);font-stretch:112%;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.02em;text-transform:none;color:var(--amber);font-weight:800}
+.case{margin-top:clamp(48px,6vw,76px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;padding:clamp(22px,3vw,36px);border:1px solid var(--line);background:linear-gradient(135deg,rgba(var(--amber-rgb),.07),transparent 60%)}
+.case-k{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);font-weight:700}
+.case h3{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:clamp(22px,2.6vw,32px);letter-spacing:-.02em;line-height:1.1;margin:10px 0 12px}
+.case p{color:var(--text);font-size:15px;line-height:1.7;margin-bottom:20px}
+.case-n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.case-n div{background:var(--night);padding:18px 14px}
+.case-n b{display:block;font-family:var(--display);font-stretch:112%;font-weight:800;font-size:clamp(22px,2.6vw,32px);letter-spacing:-.02em;color:var(--moon)}
+.case-n span{display:block;margin-top:4px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+@media(max-width:860px){.case{grid-template-columns:minmax(0,1fr)}}
 .sub-head{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-bottom:20px}
 .sub-t{font-family:var(--display);font-stretch:112%;font-weight:700;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em}
 .sub-d{font-size:15px;color:var(--text)}
@@ -456,6 +467,7 @@ footer{padding:28px var(--gut) calc(28px + env(safe-area-inset-bottom,0px));disp
       <h1><span class="l1 fx" data-en="From footage">Du rush</span><span class="l2 fx" data-en="to story.">au récit.</span></h1>
       <p class="hero-line fx" data-en="The <em>right</em> edit, not just a pretty one.">Faire le <em>bon</em> montage, pas juste un beau montage.</p>
       <p class="hero-sub fx" data-en="<strong>Thibault</strong>, freelance video editor. I edit long-form narrative videos for YouTube, with or without face cam: stories, documentaries, voice-over with B-roll, photos or animation. Videos that hold from the hook to the last second. You send what you have, I take care of the rest."><strong>Thibault</strong>, monteur vidéo freelance. Je monte des formats longs narratifs pour YouTube, avec ou sans face cam : histoires, documentaires, voix off avec B-roll, photos ou animation. Des vidéos qui tiennent du hook à la dernière seconde. Tu m'envoies ce que tu as, je m'occupe du reste.</p>
+      <p class="hero-proof fx"><b data-en="1M+">+ d'1 million</b><span data-en="cumulative views edited · for channels up to 449K subscribers">de vues cumulées · pour des chaînes jusqu'à 449 k abonnés</span></p>
       <div class="pills fx">
         <span class="pill a" data-en="Selects">Dérush</span>
         <span class="pill a" data-en="Narrative editing">Montage narratif</span>
@@ -520,6 +532,20 @@ footer{padding:28px var(--gut) calc(28px + env(safe-area-inset-bottom,0px));disp
         <div class="d3-v"><video src="videos/blender-pompei.mp4" poster="videos/blender-pompei.jpg" muted loop playsinline preload="none" aria-label="Démo 3D : Pompéi avant l’éruption"></video><span class="d3-lab" data-en="History">Histoire</span></div>
         <figcaption><b data-en="Pompeii, 79 AD">Pompéi, 79 apr. J.-C.</b><span data-en="A reconstruction of the city a few hours before the eruption, from the Vesuvius down to the forum.">Reconstitution de la ville quelques heures avant l’éruption, du Vésuve jusqu’au forum.</span></figcaption>
       </figure>
+    </div>
+  </div>
+
+  <div class="case reveal">
+    <div>
+      <span class="case-k" data-en="Case study">Étude de cas</span>
+      <h3 data-en="Asbel × JUL: an hour-long documentary that reached 6 times the channel's size">Asbel × JUL : un documentaire d'une heure vu par 6 fois la taille de la chaîne</h3>
+      <p data-en="The starting point, the challenge, what I did on the edit and the result, in figures.">Le point de départ, le défi, ce que j'ai fait au montage et le résultat, en chiffres.</p>
+      <a class="btn btn-main" href="etude-de-cas-jul.html" onclick="if(LANG==='en')this.href='etude-de-cas-jul.html#en'"><span data-en="Read the case study →">Voir l'étude de cas →</span></a>
+    </div>
+    <div class="case-n">
+      <div><b>1 h 09</b><span data-en="edited in full">montée entièrement</span></div>
+      <div><b data-en="150K+">+150 k</b><span data-en="views">vues</span></div>
+      <div><b>×6</b><span data-en="channel size">taille de la chaîne</span></div>
     </div>
   </div>
 </section>
@@ -713,7 +739,7 @@ const VIDEOS = [
     tag:{fr:'Enquête', en:'Investigation'},
     title:'Ils VENDENT leurs ABONNÉS à des CASINOS EN LIGNE (Enquête)',
     sub:{fr:'Asbel · Enquêtes & documentaires', en:'Asbel · Investigations & documentaries'},
-    stats:{fr:['23 100 abonnés','+ de 28 000 vues'], en:['23.1K subscribers','28K+ views']},
+    stats:{fr:['23 100 abonnés','+ de 40 000 vues'], en:['23.1K subscribers','40K+ views']},
     role:{fr:"Une enquête de plus de deux heures sur les créateurs qui poussent leurs abonnés vers les casinos en ligne, montée entièrement : dérush, recherche des extraits, floutage des sessions de jeu, animations explicatives avec une mascotte d'Asbel, sound design et étalonnage.",
           en:"A two-hour-plus investigation into creators who push their followers toward online casinos, fully edited: selects, clip research, blurring of gambling sessions, explainer animations with an Asbel mascot, sound design and color grade."},
     tasks:{fr:['Dérush','Recherche d’extraits','Floutage','Animations & mascotte','Sound design','Étalonnage'], en:['Selects','Clip research','Blurring','Animations & mascot','Sound design','Color grade']},
@@ -740,7 +766,7 @@ const VIDEOS = [
     tag:{fr:'Documentaire', en:'Documentary'},
     title:'La Face Cachée de la carrière de JUL (Documentaire)',
     sub:{fr:'Asbel · Documentaires rap', en:'Asbel · Rap documentaries'},
-    stats:{fr:['23 100 abonnés','+ de 140 000 vues'], en:['23.1K subscribers','140K+ views']},
+    stats:{fr:['23 100 abonnés','+ de 150 000 vues'], en:['23.1K subscribers','150K+ views']},
     role:{fr:"Un documentaire d'une heure sur la carrière de JUL, monté entièrement : recherche des B-rolls et archives, montage, habillage, sound design et étalonnage.",
           en:"A one-hour documentary on JUL's career, fully edited: B-roll and archive research, editing, graphics, sound design and color grade."},
     tasks:{fr:['Dérush','Recherche B-roll','Montage','Archives & extraits','Habillage','Sound design','Étalonnage'], en:['Selects','B-roll research','Editing','Archives & clips','Graphics','Sound design','Color grade']},
