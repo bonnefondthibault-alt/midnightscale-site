@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Midnight Studio : pubs vidéo et pubs jouables pour les jeux mobiles. Plusieurs accroches à tester, tous les formats, dans la langue de vos joueurs.">
+<meta name="theme-color" content="#06070c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Midnight Studio">
+<meta property="og:title" content="Video and playable ads for mobile games | Midnight Studio">
+<meta property="og:description" content="Play the demo: thirty seconds, one finger, sound on.">
+<meta property="og:url" content="https://midnightscale.com/jeux-mobiles.html">
+<meta property="og:image" content="https://midnightscale.com/jeux-mobiles/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Carillon, démo de pub jouable de Midnight Studio">
+<meta name="twitter:card" content="summary_large_image">
+<title>Jeux mobiles | Midnight Studio</title>
+<link rel="icon" type="image/png" href="Logo-MS.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&family=Onest:wght@300..700&display=swap">
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+:root{
+  --night:#06070c; --ink:#0b0d15; --panel:#11131d; --line:#222536;
+  --moon:#efebe2; --text:#bab7c4; --dim:#7d7c8f;
+  --amber:#f5a742; --amber-rgb:245,167,66; --blue:#7f9bff; --blue-rgb:127,155,255;
+  --display:'Archivo','Arial Black','Helvetica Neue',Arial,sans-serif;
+  --body:'Onest','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --mono:'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace;
+  --gut:clamp(20px,5vw,64px);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--night);color:var(--moon);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;counter-reset:ch}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+::selection{background:rgba(var(--amber-rgb),.35);color:var(--moon)}
+
+header{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;padding:calc(22px + env(safe-area-inset-top,0px)) var(--gut) 18px;border-bottom:1px solid var(--line)}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-stretch:125%;font-weight:800;font-size:14px;letter-spacing:.06em;text-decoration:none;white-space:nowrap}
+.logo b{font-weight:800;color:var(--amber)}
+.moon{width:15px;height:15px;border-radius:50%;box-shadow:inset 5px -2px 0 0 var(--amber);transform:rotate(-18deg);flex:none}
+.back{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text);text-decoration:none;transition:color .2s}
+.back:hover{color:var(--amber)}
+.head-r{display:flex;align-items:center;gap:18px}
+.lang{display:inline-flex;font-family:var(--mono);font-size:11px;letter-spacing:.12em;font-weight:700;padding:0;border:1px solid rgba(var(--amber-rgb),.45);background:rgba(6,7,12,.6);color:var(--text);cursor:pointer;transition:border-color .2s}
+.lang:hover{border-color:var(--amber)}
+.lang span{padding:7px 10px;transition:background .2s,color .2s}
+.lang span.on{background:var(--amber);color:#14100a}
+
+/* hero : le texte à gauche, la pub jouable à droite */
+.hero{position:relative;overflow:hidden;padding:clamp(40px,5vw,72px) var(--gut) clamp(56px,7vw,88px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(36px,5vw,72px);align-items:center}
+.hero::before{content:'';position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(ellipse 46% 62% at 82% 46%,rgba(58,86,214,.20) 0%,transparent 66%),
+  radial-gradient(ellipse 40% 50% at 0% 95%,rgba(var(--amber-rgb),.08) 0%,transparent 62%),var(--night)}
+.eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.eyebrow i{width:30px;height:1px;background:var(--amber);flex:none}
+.eyebrow span{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);font-weight:500}
+h1{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(36px,5.4vw,82px);line-height:.95;letter-spacing:-.035em;margin-bottom:26px;text-wrap:balance}
+h1 span{display:block}
+h1 .l2{color:var(--amber)}
+.hero-sub{max-width:50ch;font-size:16.5px;line-height:1.75;color:var(--text);margin-bottom:32px}
+.hero-sub strong{color:var(--moon);font-weight:600}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 30px;font-family:var(--mono);font-weight:700;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;transition:transform .2s,box-shadow .2s}
+.btn-main{background:var(--amber);color:#14100a}
+.btn-main::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.28);transform:translateX(-101%);transition:transform .35s ease}
+.btn-main:hover::before{transform:translateX(0)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(var(--amber-rgb),.28)}
+.btn-main span{position:relative}
+
+.jeu{justify-self:center;width:min(100%,344px)}
+.tel{position:relative;aspect-ratio:9/18.6;border-radius:40px;padding:9px;background:linear-gradient(150deg,#2b2f45,#12141f 40%,#1c1f30);box-shadow:0 0 0 1px #34384f,0 34px 80px -20px rgba(20,34,120,.75)}
+.ecran{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;background:#101c66;isolation:isolate}
+.ecran iframe,.ecran img{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:cover}
+.lance{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(to top,rgba(6,8,34,.72),rgba(6,8,34,.10) 46%,rgba(6,8,34,.30))}
+.lance .rond{display:grid;place-items:center;width:92px;height:92px;border-radius:50%;background:var(--amber);color:#14100a;box-shadow:0 0 0 8px rgba(var(--amber-rgb),.24),0 18px 44px rgba(0,0,0,.5);transition:transform .25s cubic-bezier(.2,1.5,.4,1)}
+.lance .rond svg{width:34px;height:34px;margin-left:6px}
+.lance:hover .rond{transform:scale(1.07)}
+.lance .dit{position:absolute;left:18px;right:18px;bottom:26px;text-align:center;font-family:var(--display);font-stretch:112%;font-weight:700;font-size:19px;letter-spacing:-.01em;line-height:1.25}
+.sous{display:flex;justify-content:space-between;gap:12px;margin-top:16px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.sous a{color:var(--text);text-decoration:none;border-bottom:1px solid rgba(var(--amber-rgb),.45);white-space:nowrap}
+.sous a:hover{color:var(--amber)}
+
+/* sections */
+section{padding:clamp(64px,8vw,104px) var(--gut);border-top:1px solid var(--line)}
+section.alt{background:var(--ink)}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:clamp(32px,4.5vw,52px)}
+.sec-num{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);font-weight:500;white-space:nowrap}
+.sec-num::before{counter-increment:ch;content:'CH. ' counter(ch,decimal-leading-zero)}
+h2{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(26px,4vw,50px);line-height:1;letter-spacing:-.03em;text-wrap:balance}
+.sec-line{flex:1;height:1px;background:linear-gradient(to right,rgba(var(--amber-rgb),.28),transparent);align-self:center;min-width:20px}
+
+.demo-intro{font-size:16px;line-height:1.7;color:var(--moon);max-width:60ch;margin:calc(-1 * clamp(14px,2vw,24px)) 0 clamp(28px,4vw,44px)}
+.pubs{display:grid;grid-template-columns:repeat(3,minmax(0,330px));gap:clamp(16px,2.6vw,36px);justify-content:start}
+.phone{margin:0}
+.phone video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;border:1px solid var(--line);background:#000}
+.phone h3{font-family:var(--display);font-stretch:112%;font-weight:700;font-size:19px;letter-spacing:-.01em;margin:16px 0 4px}
+.phone p{font-size:14.5px;line-height:1.6;color:var(--text)}
+.demo-credit{margin-top:clamp(28px,3.4vw,42px);font-size:12.5px;line-height:1.6;color:var(--dim);max-width:84ch}
+.demo-credit a{color:var(--text)}
+
+.blocs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1120px}
+.bloc{position:relative;padding:28px 28px 26px 32px;border:1px solid var(--line);transition:border-color .3s}
+.bloc::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--amber)}
+.bloc.b::before{background:var(--blue)}
+.bloc:hover{border-color:rgba(var(--amber-rgb),.4)}
+.bloc.b:hover{border-color:rgba(var(--blue-rgb),.45)}
+.bloc h3{font-family:var(--display);font-stretch:112%;font-weight:700;font-size:21px;letter-spacing:-.01em;margin-bottom:10px}
+.bloc p{font-size:15px;line-height:1.7;color:var(--text);max-width:52ch}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.step{position:relative;padding:26px 26px 30px 0;border-bottom:1px solid var(--line)}
+.step+.step{padding-left:26px;border-left:1px solid var(--line)}
+.step::before{content:'';position:absolute;top:-1px;left:0;width:44px;height:2px;background:var(--amber)}
+.step:nth-child(2)::before{background:var(--blue)}
+.step+.step::before{left:26px}
+.step-n{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--dim);margin-bottom:14px}
+.step p{font-size:15.5px;line-height:1.7;color:var(--moon);max-width:36ch}
+
+.fiche{max-width:980px;border-top:1px solid var(--line)}
+.fiche div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:4px 32px;padding:20px 0;border-bottom:1px solid var(--line)}
+.fiche dt{font-family:var(--display);font-stretch:112%;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.fiche dd{font-size:15.5px;line-height:1.65;color:var(--text)}
+
+.offre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end;max-width:1120px}
+.offre .gros{color:var(--moon);max-width:none;font-family:var(--display);font-stretch:118%;font-weight:800;font-size:clamp(28px,3.9vw,50px);line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+.offre .gros b{color:var(--amber);font-weight:800}
+.offre p{font-size:16px;line-height:1.75;color:var(--text);max-width:48ch}
+.offre p+p{margin-top:12px}
+
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;max-width:1040px}
+.qa{padding:22px 0;border-top:1px solid var(--line)}
+.qa h3{font-family:var(--display);font-stretch:112%;font-weight:700;font-size:17px;letter-spacing:-.01em;margin-bottom:6px}
+.qa p{font-size:15px;color:var(--text);line-height:1.7}
+
+.end{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:flex-end;justify-content:space-between}
+.end h2{max-width:16ch}
+.end .sig{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:14px}
+.joindre{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mail code{font-family:var(--mono);font-size:13.5px;color:var(--moon);word-break:break-all}
+.copy{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(var(--amber-rgb),.45);padding:7px 12px;transition:background .2s,color .2s}
+.copy:hover{background:var(--amber);color:#14100a}
+.social{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--text);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px}
+.social:hover{color:var(--amber);border-color:var(--amber)}
+
+footer{padding:28px var(--gut) calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;border-top:1px solid var(--line)}
+.foot-copy{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--dim)}
+.foot-links{display:flex;flex-wrap:wrap;gap:12px 20px}
+.foot-links a{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text);text-decoration:none;transition:color .2s}
+.foot-links a:hover{color:var(--amber)}
+
+@media(max-width:960px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .steps,.blocs,.offre{grid-template-columns:minmax(0,1fr)}
+  .step+.step{padding-left:0;border-left:none}
+  .step+.step::before{left:0}
+  .faq{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+  .pubs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:74%;justify-content:start;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--gut));padding:0 var(--gut) 10px;scroll-padding-inline:var(--gut)}
+  .phone{scroll-snap-align:start}
+  .sec-line{display:none}
+  .fiche div{grid-template-columns:minmax(0,1fr)}
+  .jeu{width:min(100%,318px)}
+}
+@media(max-width:520px){.back-t{display:none}.back{font-size:15px;padding:6px}.head-r{gap:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.lance .rond{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="./"><i class="moon"></i><span>MIDNIGHT <b>STUDIO</b></span></a>
+  <div class="head-r"><a class="back" href="./" aria-label="Retour au site">← <span class="back-t" data-en="Back to the site">Retour au site</span></a><button class="lang" id="langBtn" type="button" aria-label="Switch to English"><span data-l="fr">FR</span><span data-l="en">EN</span></button></div>
+</header>
+
+<main>
+  <div class="hero">
+    <div>
+      <div class="eyebrow"><i></i><span data-en="Mobile games · Video and playable ads">Jeux mobiles · Pubs vidéo et jouables</span></div>
+      <h1><span class="l1" data-en="Ads that make">Des pubs</span><span class="l2" data-en="people want to play.">qui donnent envie de jouer.</span></h1>
+      <p class="hero-sub" data-en="We make the video ads and the playable ads for your game, with several hooks to test. <strong>Try this one: thirty seconds, one finger, sound on.</strong>">Nous fabriquons les pubs vidéo et les pubs jouables de votre jeu, avec plusieurs accroches à tester. <strong>Essayez celle-ci : trente secondes, un doigt, et le son.</strong></p>
+      <a class="btn btn-main" href="#contact"><span data-en="Let’s talk about your game">Parlons de votre jeu</span></a>
+    </div>
+    <div class="jeu">
+      <div class="tel"><div class="ecran" id="ecran">
+        <img src="jeux-mobiles/carillon.jpg" alt="Carillon : des billes de verre descendent un rail de bois vers trois boîtes de couleur" width="652" height="1364">
+        <button class="lance" id="lance" type="button" aria-label="Jouer à la démo Carillon"><span class="rond"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19L21 12z"/></svg></span><span class="dit" data-en="Play the ad">Jouez à la pub</span></button>
+      </div></div>
+      <div class="sous"><span data-en="Carillon, demo · 1.4 MB">Carillon, démo · 1,4 Mo</span><a id="plein" href="jeux-mobiles/carillon.html" target="_blank" rel="noopener" data-en="Full screen">Plein écran</a></div>
+    </div>
+  </div>
+
+  <section class="alt" id="exemple">
+    <div class="sec-head"><span class="sec-num"></span><h2 data-en="One game, three hooks">Un jeu, trois accroches</h2><span class="sec-line"></span></div>
+    <p class="demo-intro" data-en="The same game, three ads. Each one opens on a different idea, to find the one that brings your players in.">Le même jeu, trois pubs. Chacune ouvre sur une idée différente, pour trouver celle qui fait venir vos joueurs.</p>
+    <div class="pubs">
+      <figure class="phone"><video data-v="pub-defi" controls playsinline preload="none"></video><figcaption><h3 data-en="The challenge">Le défi</h3><p data-en="Three notes from the end, the wrong box. You want to do better.">À trois notes de la fin, la mauvaise boîte. On a envie de faire mieux.</p></figcaption></figure>
+      <figure class="phone"><video data-v="pub-son" controls playsinline preload="none"></video><figcaption><h3 data-en="The sound">Le son</h3><p data-en="Glass, wood and a melody that builds up, note after note.">Le verre, le bois et une mélodie qui se construit, note après note.</p></figcaption></figure>
+      <figure class="phone"><video data-v="pub-niveaux" controls playsinline preload="none"></video><figcaption><h3 data-en="Level 1, 10, 100">Niveau 1, 10, 100</h3><p data-en="It starts easy. Ten seconds later, nobody can keep up.">Ça commence tranquillement. Dix secondes plus tard, plus personne ne suit.</p></figcaption></figure>
+    </div>
+    <p class="demo-credit" data-en="Carillon is a game invented by Midnight Studio for this demo. Set and marbles made in 3D in Blender. Sounds: Joseph Sardin, <a href=&quot;https://lasonotheque.org&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>LaSonotheque.org</a>. Demonstration ads, never run in a campaign.">Carillon est un jeu inventé par Midnight Studio pour cette démo. Décor et billes créés en 3D dans Blender. Sons : Joseph Sardin, <a href="https://lasonotheque.org" target="_blank" rel="noopener">LaSonotheque.org</a>. Pubs de démonstration, jamais diffusées en campagne.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num"></span><h2 data-en="What we make">Ce que nous fabriquons</h2><span class="sec-line"></span></div>
+    <div class="blocs">
+      <div class="bloc"><h3 data-en="Video ads">Pubs vidéo</h3><p data-en="15 to 60 seconds, edited from your gameplay captures, your current ads or 3D scenes. Hook, pacing, sound design and end card.">De 15 à 60 secondes, montées à partir de vos captures de jeu, de vos pubs actuelles ou de scènes 3D. Accroche, rythme, sound design et écran de fin.</p></div>
+      <div class="bloc b"><h3 data-en="Playable ads">Pubs jouables</h3><p data-en="A mini-game that feels like yours, in a single HTML file. Portrait and landscape, translated, with a button to your App Store or Google Play page.">Un mini-jeu fidèle au vôtre, dans un seul fichier HTML. Portrait et paysage, textes traduits, bouton vers votre page App Store ou Google Play.</p></div>
+      <div class="bloc b"><h3 data-en="Variants">Variantes</h3><p data-en="New openings, new end cards, other lengths, formats and languages: fresh ads without starting from scratch.">Nouvelles ouvertures, nouveaux écrans de fin, autres durées, autres formats, autres langues : des pubs neuves sans repartir de zéro.</p></div>
+      <div class="bloc"><h3 data-en="3D openings">Ouvertures en 3D</h3><p data-en="First seconds made in Blender: your world and your objects up close, from angles the game cannot show.">Des premières secondes créées dans Blender : votre univers et vos objets en gros plan, sous des angles que le jeu ne montre pas.</p></div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="sec-head"><span class="sec-num"></span><h2 data-en="How it works">Comment ça marche</h2><span class="sec-line"></span></div>
+    <div class="steps">
+      <div class="step"><div class="step-n">01</div><p data-en="You send us your game: a store link, a few screen recordings and your current ads.">Vous nous envoyez votre jeu : un lien, quelques captures vidéo et vos pubs actuelles.</p></div>
+      <div class="step"><div class="step-n">02</div><p data-en="We suggest the hooks. Once you agree, we make the ads, in every format you run.">Nous proposons les accroches. Une fois d’accord, nous fabriquons les pubs, dans tous vos formats.</p></div>
+      <div class="step"><div class="step-n">03</div><p data-en="You test them on your networks. We make new versions of the ones that work.">Vous les testez dans vos régies. Nous déclinons celles qui marchent.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num"></span><h2 data-en="Files and formats">Fichiers et formats</h2><span class="sec-line"></span></div>
+    <dl class="fiche">
+      <div><dt data-en="Video">Vidéo</dt><dd data-en="9:16, 4:5, 1:1 and 16:9, in MP4.">9:16, 4:5, 1:1 et 16:9, en MP4.</dd></div>
+      <div><dt data-en="Playable">Jouable</dt><dd data-en="One HTML file under 5 MB, no network calls. Store button wired for AppLovin, Unity Ads, Meta, Google Ads, Mintegral and TikTok.">Un seul fichier HTML sous 5 Mo, sans appel réseau. Bouton prévu pour AppLovin, Unity Ads, Meta, Google Ads, Mintegral et TikTok.</dd></div>
+      <div><dt data-en="Languages">Langues</dt><dd data-en="The demo picks its own among six: English, French, Spanish, German, Portuguese and Italian.">La démo choisit la sienne parmi six : français, anglais, espagnol, allemand, portugais et italien.</dd></div>
+    </dl>
+  </section>
+
+  <section class="alt">
+    <div class="sec-head"><span class="sec-num"></span><h2 data-en="To get started">Pour commencer</h2><span class="sec-line"></span></div>
+    <div class="offre">
+      <p class="gros" data-en="The first variant <b>is on us.</b>">La première variante <b>est offerte.</b></p>
+      <div>
+        <p data-en="Send us one of your current ads. We send it back with a new opening, and you judge the work on your own game.">Envoyez-nous une de vos pubs actuelles. Nous vous la rendons avec une nouvelle ouverture, et vous jugez le travail sur votre propre jeu.</p>
+        <p data-en="Then a quote based on the number of ads, formats and languages, one-off or every month.">Ensuite, un devis selon le nombre de pubs, de formats et de langues, à l’unité ou chaque mois.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num"></span><h2 data-en="Frequently asked questions">Questions fréquentes</h2><span class="sec-line"></span></div>
+    <div class="faq">
+      <div class="qa"><h3 data-en="Do you need a build of the game?">Faut-il vous donner accès au jeu ?</h3><p data-en="No. Screen recordings are enough for video ads. For a playable, your images and sounds speed things up.">Non. Des captures vidéo suffisent pour les pubs vidéo. Pour une pub jouable, vos images et vos sons font gagner du temps.</p></div>
+      <div class="qa"><h3 data-en="Can you start from an existing ad?">Pouvez-vous partir d’une pub existante ?</h3><p data-en="Yes. A new opening, a new rhythm and a new end card already make a new ad to test.">Oui. Une nouvelle ouverture, un nouveau rythme et un nouvel écran de fin font déjà une nouvelle pub à tester.</p></div>
+      <div class="qa"><h3 data-en="Who works on it?">Qui s’en occupe ?</h3><p data-en="Thibault, video editor and founder of Midnight Studio: editing, 3D, sound design and playable, in one place.">Thibault, monteur et fondateur de Midnight Studio : montage, 3D, sound design et version jouable au même endroit.</p></div>
+      <div class="qa"><h3 data-en="Which language do you work in?">Dans quelle langue travaillez-vous ?</h3><p data-en="English or French, in writing. The ads speak your players’ language.">En français ou en anglais. Les pubs, elles, parlent la langue de vos joueurs.</p></div>
+    </div>
+  </section>
+
+  <section class="alt" id="contact">
+    <div class="end">
+      <div><h2 data-en="Let’s talk about your game.">Parlons de votre jeu.</h2><p class="sig">Thibault · Midnight Studio</p></div>
+      <div class="joindre">
+        <a class="btn btn-main" id="ecrire" href="mailto:thibaultbonnefond@midnightscale.com?subject=Pubs%20pour%20notre%20jeu"><span data-en="Write to me">M’écrire</span></a>
+        <div class="mail"><code id="mailAddr">thibaultbonnefond@midnightscale.com</code><button class="copy" type="button" id="copyMail" data-en="Copy">Copier</button></div>
+        <a class="social" href="https://wa.me/33744418082" target="_blank" rel="noopener">WhatsApp ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="logo" href="./"><i class="moon"></i><span>MIDNIGHT <b>STUDIO</b></span></a>
+  <span class="foot-copy" data-en="© 2026 Midnight Studio · Mobile game ads">© 2026 Midnight Studio · Pubs de jeux mobiles</span>
+  <div class="foot-links"><a href="./" data-en="Video editing">Montage</a><a href="clipping.html">Clipping</a><a href="#contact">Contact</a><a href="mentions-legales.html" data-en="Legal notice">Mentions légales</a></div>
+</footer>
+<script>
+(function(){
+  var L='fr';
+  try{ var s=localStorage.getItem('ms-lang'); if(s==='fr'||s==='en') L=s; else if(!/^fr/i.test(navigator.language||'fr')) L='en'; }catch(e){}
+  if(location.hash==='#en') L='en'; else if(location.hash==='#fr') L='fr';
+  var b=document.getElementById('langBtn'), vids=[].slice.call(document.querySelectorAll('.phone video'));
+  function apply(){
+    document.documentElement.lang=L;
+    document.title=L==='en'?'Mobile games | Midnight Studio':'Jeux mobiles | Midnight Studio';
+    document.querySelectorAll('[data-en]').forEach(function(el){ if(el.dataset.fr===undefined) el.dataset.fr=el.innerHTML; el.innerHTML=L==='en'?el.dataset.en:el.dataset.fr; });
+    vids.forEach(function(v){ var base='jeux-mobiles/'+v.dataset.v+'-'+L; if(v.dataset.cur!==base){ v.dataset.cur=base; v.pause(); v.poster=base+'.jpg'; v.src=base+'.mp4'; } });
+    document.getElementById('ecrire').href='mailto:thibaultbonnefond@midnightscale.com?subject='+encodeURIComponent(L==='en'?'Ads for our game':'Pubs pour notre jeu');
+    document.getElementById('plein').href='jeux-mobiles/carillon.html'+(L==='fr'?'#fr':/^fr/i.test(navigator.language||'')?'#en':'');
+    b.querySelectorAll('span').forEach(function(x){ x.classList.toggle('on',x.dataset.l===L); });
+    b.setAttribute('aria-label',L==='en'?'Passer en français':'Switch to English');
+    document.querySelector('.back').setAttribute('aria-label',L==='en'?'Back to the site':'Retour au site');
+    document.getElementById('lance').setAttribute('aria-label',L==='en'?'Play the Carillon demo':'Jouer à la démo Carillon');
+  }
+  b.addEventListener('click',function(){ L=L==='en'?'fr':'en'; try{ localStorage.setItem('ms-lang',L); }catch(e){} apply(); });
+  apply();
+
+  // une seule vidéo à la fois
+  vids.forEach(function(v){ v.addEventListener('play',function(){ vids.forEach(function(o){ if(o!==v) o.pause(); }); ferme(); }); });
+
+  // la pub jouable se charge au clic, et se referme quand elle sort de l'écran
+  var ecran=document.getElementById('ecran'), lance=document.getElementById('lance'), cadre=null;
+  function langueJeu(){ return L==='fr'?'#fr':/^fr/i.test(navigator.language||'')?'#en':''; }                // sinon la démo suit la langue du navigateur
+  function ferme(){ if(!cadre) return; cadre.remove(); cadre=null; lance.style.display=''; }
+  lance.addEventListener('click',function(){
+    vids.forEach(function(v){ v.pause(); });
+    cadre=document.createElement('iframe'); cadre.src='jeux-mobiles/carillon.html'+langueJeu(); cadre.title='Carillon'; cadre.allow='autoplay';
+    ecran.appendChild(cadre); lance.style.display='none'; cadre.focus();
+  });
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){ if(!e[0].isIntersecting) ferme(); },{threshold:0}).observe(ecran);
+
+  document.getElementById('copyMail').addEventListener('click',function(){
+    var t=this, a=document.getElementById('mailAddr').textContent, ok=function(){ t.textContent=L==='en'?'Copied':'Copié'; setTimeout(function(){ t.textContent=L==='en'?t.dataset.en:t.dataset.fr; },1600); };
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(a).then(ok,sel); else sel();
+    function sel(){ var r=document.createRange(); r.selectNodeContents(document.getElementById('mailAddr')); var s=getSelection(); s.removeAllRanges(); s.addRange(r); }
+  });
+})();
+</script>
+</body>
+</html>

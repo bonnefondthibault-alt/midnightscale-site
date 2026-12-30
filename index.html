@@ -85,6 +85,7 @@ nav.scrolled{background:rgba(6,7,12,.9);-webkit-backdrop-filter:blur(16px);backd
 .nav-links a:hover::after{transform:scaleX(1)}
 .nav-right{display:flex;align-items:center;gap:16px}
 .nav-tc{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--dim);font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.nav-off{display:none}
 .nav-tc::before{content:'';width:7px;height:7px;border-radius:50%;background:#ff5a4d;animation:rec 1.6s steps(1) infinite}
 @keyframes rec{50%{opacity:.25}}
 .lang{display:inline-flex;font-family:var(--mono);font-size:11px;letter-spacing:.12em;font-weight:700;padding:0;border:1px solid rgba(var(--amber-rgb),.45);background:rgba(6,7,12,.6);color:var(--text);transition:border-color .2s}
@@ -416,8 +417,13 @@ footer{padding:28px var(--gut) calc(28px + env(safe-area-inset-bottom,0px));disp
 .m-link:hover{border-color:var(--amber)}
 
 /* ── RESPONSIVE ── */
-@media(max-width:1080px){
-  .nav-links li:not(.keep),.nav-tc{display:none}
+@media(max-width:1240px){
+  .nav-links,.nav-tc{display:none}
+  nav{flex-wrap:wrap;row-gap:13px;padding-bottom:14px}
+  .nav-off{display:flex;flex-basis:100%;gap:24px}
+  .nav-off a{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--text);text-decoration:none;white-space:nowrap;border-bottom:1px solid rgba(var(--amber-rgb),.45);padding-bottom:3px}
+  .nav-off a:hover{color:var(--amber)}
+  #hero{padding-top:clamp(132px,16svh,152px)}
 }
 @media(max-width:980px){
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -429,7 +435,7 @@ footer{padding:28px var(--gut) calc(28px + env(safe-area-inset-bottom,0px));disp
 }
 @media(max-width:640px){
   nav{gap:12px}
-  #hero{padding-top:104px;gap:36px}
+  #hero{padding-top:138px;gap:36px}
   .grid,.quotes{grid-template-columns:minmax(0,1fr)}
   .steps{grid-template-columns:minmax(0,1fr)}
   .step,.step:nth-child(even){padding:22px 0 24px;border-left:none}
@@ -464,12 +470,14 @@ footer{padding:28px var(--gut) calc(28px + env(safe-area-inset-bottom,0px));disp
     <li><a href="#tarifs" data-en="Rates">Tarifs</a></li>
     <li><a href="#apropos" data-en="About">À propos</a></li>
     <li><a href="clipping.html">Clipping</a></li>
-    <li class="keep"><a href="#contact">Contact</a></li>
+    <li><a href="jeux-mobiles.html" data-en="Mobile games">Jeux mobiles</a></li>
+    <li><a href="#contact">Contact</a></li>
   </ul>
   <div class="nav-right">
     <span class="nav-tc" id="navTc" aria-hidden="true">00:00:00:00</span>
     <button class="lang" id="langBtn" type="button" aria-label="Switch to English"><span data-l="fr">FR</span><span data-l="en">EN</span></button>
   </div>
+  <div class="nav-off"><a href="clipping.html">Clipping</a><a href="jeux-mobiles.html" data-en="Mobile games">Jeux mobiles</a><a href="#contact">Contact</a></div>
 </nav>
 
 <header id="hero" data-chapter>
@@ -697,7 +705,7 @@ footer{padding:28px var(--gut) calc(28px + env(safe-area-inset-bottom,0px));disp
 <footer>
   <a class="logo" href="#hero"><i class="moon"></i><span>MIDNIGHT <b>STUDIO</b></span></a>
   <span class="foot-copy" data-en="© 2026 Midnight Studio · Long-form video editing">© 2026 Midnight Studio · Montage vidéo long format</span>
-  <div class="foot-links"><a href="#realisations" data-en="Work">Réalisations</a><a href="#methode" data-en="Process">Méthode</a><a href="#tarifs" data-en="Rates">Tarifs</a><a href="#apropos" data-en="About">À propos</a><a href="etude-de-cas-jul.html" data-en="Case study">Étude de cas</a><a href="clipping.html">Clipping</a><a href="#contact">Contact</a><a href="mentions-legales.html" data-en="Legal notice">Mentions légales</a></div>
+  <div class="foot-links"><a href="#realisations" data-en="Work">Réalisations</a><a href="#methode" data-en="Process">Méthode</a><a href="#tarifs" data-en="Rates">Tarifs</a><a href="#apropos" data-en="About">À propos</a><a href="etude-de-cas-jul.html" data-en="Case study">Étude de cas</a><a href="clipping.html">Clipping</a><a href="jeux-mobiles.html" data-en="Mobile games">Jeux mobiles</a><a href="#contact">Contact</a><a href="mentions-legales.html" data-en="Legal notice">Mentions légales</a></div>
 </footer>
 
 <div class="modal-wrap" id="modal" aria-hidden="true">
