@@ -232,6 +232,9 @@ h2{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(
 .d3-soon-t{font-family:var(--mono);font-size:clamp(13px,1.3vw,16px);letter-spacing:.18em;text-transform:uppercase;color:rgba(var(--amber-rgb),.9)}
 @media(max-width:1100px) and (min-width:761px){.d3-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .d3{margin:0}
+.tap-play{position:absolute;inset:0;z-index:7;display:flex;align-items:center;justify-content:center;background:rgba(2,3,6,.35);border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tap-play .ring{transform:scale(1);background:rgba(2,3,6,.45)}
+@media (hover:none){.card-play{opacity:1;align-items:flex-start;justify-content:flex-start;padding:10px}.card-play .ring{transform:scale(.72);transform-origin:top left;background:rgba(2,3,6,.55)}}
 .d3-v{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;border:1px solid var(--line)}
 .d3-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .d3-lab{position:absolute;top:12px;left:12px;z-index:2;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:4px 10px;background:rgba(4,5,9,.82);border:1px solid rgba(255,255,255,.14);color:var(--amber)}
@@ -990,6 +993,17 @@ document.addEventListener('keydown',e=>{ if(!modal.classList.contains('open')) r
   reel.hidden=false; $('#heroTop').classList.add('has-reel');
 })();
 
+/* ── LECTURE SUR MOBILE : si le téléphone bloque la lecture automatique (mode économie d'énergie, données réduites…), un bouton lecture apparaît ── */
+function tapToPlay(box,vids,label){
+  if(box._tap) return; const b=document.createElement('button'); b.type='button'; b.className='tap-play'; b.setAttribute('aria-label',label||'Lire la vidéo'); b.innerHTML='<span class="ring"></span>';
+  b.addEventListener('click',e=>{ e.stopPropagation(); vids.forEach(v=>{ const p=v.play(); if(p&&p.catch) p.catch(()=>{}); }); b.remove(); box._tap=null; });
+  box.appendChild(b); box._tap=b;
+}
+function tryPlay(box,vids,label){
+  vids.forEach(v=>{ const p=v.play(); if(p&&p.catch) p.catch(()=>tapToPlay(box,vids,label)); });
+  setTimeout(()=>{ if(vids.some(v=>v.paused) && box.getBoundingClientRect().bottom>0 && box.getBoundingClientRect().top<innerHeight) tapToPlay(box,vids,label); },2500);
+}
+
 /* ── AVANT / APRÈS ── */
 (function(){
   const wrap=$('#baWrap'), ba=$('#ba'), A=$('#baAfter'), B=$('#baBefore'), range=$('#baRange');
@@ -1009,6 +1023,9 @@ document.addEventListener('keydown',e=>{ if(!modal.classList.contains('open')) r
       if(cur){ vb.currentTime=va.currentTime; va.play().catch(()=>{}); vb.play().catch(()=>{}); } label(); };
     bBtn.addEventListener('click',()=>set('b')); aBtn.addEventListener('click',()=>set('a'));
     bBtn.hidden=false; aBtn.hidden=false; label(); window.msBaLabel=label;
+    const kick=()=>{ [va,vb].forEach(v=>{ if(v.paused){ const p=v.play(); if(p&&p.catch) p.catch(()=>{}); } }); };
+    range.addEventListener('pointerdown',kick,{passive:true}); range.addEventListener('touchstart',kick,{passive:true});
+    if('IntersectionObserver' in window){ const bio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ tryPlay(ba,[va,vb],'Lire l’avant / après'); bio.disconnect(); } }),{threshold:.35}); bio.observe(ba); }
   } else if(PREVIEW){
     const t=thumbOf(VIDEOS[0]); A.innerHTML='<img alt="" src="'+t+'">'; B.innerHTML='<img alt="" src="'+t+'">'; B.classList.add('mock'); $('#baNote').hidden=false;
   } else return;
@@ -1133,7 +1150,7 @@ initReveal();
 /* démos 3D : lecture quand visibles */
 (()=>{const vs=document.querySelectorAll('.d3-v video'); if(!vs.length) return;
  if(!('IntersectionObserver' in window)){vs.forEach(v=>{v.preload='auto';v.play().catch(()=>{})});return;}
- const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target; if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})} else v.pause()}),{threshold:.35});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target; if(e.isIntersecting){v.preload='auto'; if(!v.parentNode._tap) tryPlay(v.parentNode,[v],'Lire la démo 3D')} else v.pause()}),{threshold:.35});
  vs.forEach(v=>io.observe(v));})();
 </script>
 </body>
